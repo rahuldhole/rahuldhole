@@ -28,7 +28,8 @@ const typeAliases: Record<string, string> = {
   'Network': 'default',
   'Networking': 'default',
   'Security': 'code',
-  'Pro Tip': 'editorial'
+  'Pro Tip': 'editorial',
+  'AI': 'abstract'
 }
 
 const iconAliases: Record<string, string> = {
@@ -44,7 +45,8 @@ const iconAliases: Record<string, string> = {
   'Network': 'i-lucide-network',
   'Networking': 'i-lucide-network',
   'Security': 'i-lucide-shield-check',
-  'Pro Tip': 'i-lucide-lightbulb'
+  'Pro Tip': 'i-lucide-lightbulb',
+  'AI': 'i-lucide-bot'
 }
 
 const rawType = computed(() => props.imageComponent?.type || 'default')
