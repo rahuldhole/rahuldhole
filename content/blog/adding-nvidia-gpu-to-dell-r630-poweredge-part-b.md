@@ -135,7 +135,7 @@ Dynamic page retirement occurs when GDDR6 silicon experiences cell wear, voltage
 
 ---
 
-## Dell R630 + Tesla T4 (25W PCIe Slot Workaround)
+## (optional) Dell R630 + Tesla T4 (25W PCIe Slot Workaround)
 
 The Dell PowerEdge R630's 1U PCIe riser slots are rated for **25W**, while a Tesla T4 can boost up to **70W**. Without capping clocks and cooling, heavy inference can cause voltage droop or thermal shutdown (`PCI1318` / `Xid 79`).
 
