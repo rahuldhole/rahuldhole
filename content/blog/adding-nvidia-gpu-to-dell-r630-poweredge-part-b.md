@@ -135,6 +135,26 @@ Dynamic page retirement occurs when GDDR6 silicon experiences cell wear, voltage
 
 ---
 
+## Dell R630 + Tesla T4 (25W PCIe Slot Workaround)
+
+The Dell PowerEdge R630's 1U PCIe riser slots are rated for **25W**, while a Tesla T4 can boost up to **70W**. Without capping clocks and cooling, heavy inference can cause voltage droop or thermal shutdown (`PCI1318` / `Xid 79`).
+
+Run these on the Proxmox host (`root@lab`) after each reboot:
+
+```bash
+# 1. Lock R630 chassis fans to 50% (T4 is passively cooled)
+ipmitool raw 0x30 0x30 0x01 0x00        # Disable auto fan control
+ipmitool raw 0x30 0x30 0x02 0xff 0x32   # Set fans to 50% (0x32)
+# ipmitool raw 0x30 0x30 0x01 0x01      # Restore auto fan control
+
+# 2. Cap Tesla T4 clocks to keep power draw near ~25–35W
+nvidia-smi -i 0000:82:00.0 -pm 1        # Enable persistence mode so GPU settings stay applied while idle
+nvidia-smi -i 0000:82:00.0 -lgc 300,600 # Cap T4 core clock to 300–600 MHz (cuts power draw from ~70W to ~25–35W)
+# nvidia-smi -i 0000:82:00.0 -rgc       # Reset graphics clocks back to default (auto-resets on reboot)
+```
+
+---
+
 ## Optional: Configuring ECC (Error-Correcting Code)
 
 Enterprise GPUs feature **ECC (Error-Correcting Code)** support to detect and repair single-bit flips caused by electrical noise or cosmic rays in long-running jobs.
@@ -175,7 +195,7 @@ Reboot required.
 
 > **Important:** Changing ECC mode requires rebooting the **entire Proxmox host (`reboot`)**, not just an LXC container. The memory controller and physical PCIe boundaries are owned directly by the host kernel driver.
 
-After a reboot, `nvidia-smi -i 1 -q -d ECC` will report `ECC Mode: Enabled&#x60; with active error tracking. *(If you ever need the extra 1 GB of VRAM back, run `nvidia-smi -i 1 -e 0` and reboot).*
+After a reboot, `nvidia-smi -i 1 -q -d ECC` will report `ECC Mode: Enabled&#x60; with active error tracking. *(If you ever need the extra 1 GB of VRAM back, run `nvidia-smi -i 1 -e 0\` and reboot).\*
 
 ---
 
