@@ -70,7 +70,8 @@ onBeforeUnmount(() => {
         @click.self="emit('close')"
       >
         <div
-          class="relative grid max-h-[92vh] w-full max-w-[780px] grid-cols-1 gap-6 overflow-y-auto rounded-[28px] border border-[var(--rd-glass-border-strong)] bg-[var(--rd-sheet-bg)] p-5 shadow-2xl md:grid-cols-[310px_minmax(0,1fr)]"
+          class="relative max-h-[92vh] w-full max-w-[780px] overflow-y-auto rounded-[28px] border border-[var(--rd-glass-border-strong)] bg-[var(--rd-sheet-bg)] p-5 shadow-2xl"
+          :class="video.isLongForm ? 'flex flex-col gap-5' : 'grid grid-cols-1 gap-6 md:grid-cols-[310px_minmax(0,1fr)]'"
         >
           <button
             ref="closeBtnRef"
@@ -85,7 +86,10 @@ onBeforeUnmount(() => {
             />
           </button>
 
-          <div class="mx-auto aspect-[9/16] w-full max-w-[310px] overflow-hidden rounded-[18px] border border-white/15 bg-black">
+          <div
+            class="mx-auto w-full overflow-hidden rounded-[18px] border border-white/15 bg-black"
+            :class="video.isLongForm ? 'aspect-video' : 'aspect-[9/16] max-w-[310px]'"
+          >
             <iframe
               v-if="video.ytId"
               :src="`https://www.youtube-nocookie.com/embed/${video.ytId}?autoplay=1&rel=0&modestbranding=1`"
@@ -95,7 +99,7 @@ onBeforeUnmount(() => {
               allowfullscreen
             />
             <div
-              v-else
+              v-else-if="video.igUrl"
               class="flex size-full flex-col justify-between p-6 text-white"
               :style="{ background: video.gradient }"
             >
@@ -126,9 +130,12 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <div class="flex flex-col justify-center py-2 pr-2 md:pr-8">
+          <div
+            class="flex flex-col justify-center py-2 pr-2"
+            :class="video.isLongForm ? '' : 'md:pr-8'"
+          >
             <span class="mb-2 font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase">
-              {{ video.cat }} · {{ video.cat === 'Evolution in 10s' ? '10-Second Visual Essay' : 'Short Visual Essay' }}
+              {{ video.cat }} · {{ video.isLongForm ? 'Full Video' : (video.cat === 'Evolution in 10s' ? '10-Second Visual Essay' : 'Short Visual Essay') }}
             </span>
             <h2
               :id="`theater-title-${video.id}`"
@@ -149,6 +156,24 @@ onBeforeUnmount(() => {
             </div>
             <div class="flex flex-wrap gap-2.5">
               <a
+                v-if="video.ytId"
+                :href="`https://www.youtube.com/${video.isLongForm ? 'watch?v=' : 'shorts/'}${video.ytId}`"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm transition"
+                :class="!video.igUrl
+                  ? 'bg-[var(--rd-accent)] font-semibold text-[var(--rd-accent-ink)] hover:opacity-90'
+                  : 'border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] font-medium text-[var(--rd-text)] hover:bg-[var(--rd-surface-hover)]'"
+              >
+                Watch on YouTube
+                <UIcon
+                  name="i-lucide-arrow-up-right"
+                  class="size-4"
+                />
+              </a>
+
+              <a
+                v-if="video.igUrl"
                 :href="video.igUrl"
                 target="_blank"
                 rel="noopener noreferrer"

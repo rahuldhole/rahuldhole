@@ -1,0 +1,13 @@
+title: "MenuOnboard"
+description: "Zero-dependency Node.js CLI/TUI that turns any project's package.json scripts into an interactive terminal control center."
+url: "https://github.com/rahuldhole/menuonboard"
+date: "2026"
+category: "Actively Maintained"
+category_rank: 3
+rank: 16
+tags:
+  - "Node.js"
+  - "CLI"
+  - "TUI"
+  - "Zero-Dependency"
+  - "DevTools"

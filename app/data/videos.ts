@@ -15,7 +15,9 @@ export interface VideoEssay {
   hook: string
   cat: Exclude<VideoCategory, 'All'>
   ytId: string | null
-  igUrl: string
+  igUrl?: string | null
+  isLongForm?: boolean
+  duration?: string
   gradient: string
   glyph: string
   companionType?: 'essay' | 'link'
@@ -159,6 +161,180 @@ export const VIDEO_ESSAYS: VideoEssay[] = [
     igUrl: 'https://www.instagram.com/reel/De2BkjulcQz/',
     gradient: 'linear-gradient(155deg, #022c22 0%, #0d9488 58%, #5eead4 100%)',
     glyph: '10s'
+  },
+  {
+    id: 'shipguard-mcp',
+    title: 'ShipGuard MCP: Stop Broken Jira Releases',
+    hook: 'Prevent broken Jira releases using Atlassian Forge & Rovo MCP (full tutorial).',
+    cat: 'Products',
+    ytId: 'ymoIhUjW-5w',
+    igUrl: null,
+    isLongForm: true,
+    duration: '4:00',
+    gradient: 'linear-gradient(155deg, #090d16 0%, #1d4ed8 55%, #06b6d4 100%)',
+    glyph: 'MCP',
+    companionType: 'link',
+    companionTarget: 'https://github.com/rahuldhole/shipguard-mcp',
+    companionLabel: 'View on GitHub'
+  },
+  {
+    id: 'sutra-system',
+    title: 'Stop Brain Freeze — Sutra System',
+    hook: 'A 90-second walkthrough of the Sutra System for beating task paralysis.',
+    cat: 'Products',
+    ytId: 'g7CNrEwRaf4',
+    igUrl: null,
+    isLongForm: true,
+    duration: '1:32',
+    gradient: 'linear-gradient(155deg, #052e16 0%, #047857 58%, #10b981 100%)',
+    glyph: 'KS',
+    companionType: 'link',
+    companionTarget: 'https://karyasutra.rahuldhole.com/',
+    companionLabel: 'Try Karya Sutra'
+  },
+  {
+    id: 'superorganism',
+    title: 'Superorganism',
+    hook: 'How individual humans scale into a planetary superorganism.',
+    cat: 'Mind & Philosophy',
+    ytId: 'htvPWMlgj8k',
+    igUrl: null,
+    isLongForm: true,
+    duration: '4:01',
+    gradient: 'linear-gradient(155deg, #1e1b4b 0%, #4338ca 58%, #06b6d4 100%)',
+    glyph: 'Ω'
+  },
+  {
+    id: 'titan-paradox',
+    title: 'Why We Build Idols Just to Watch Them Burn (Jensen Huang)',
+    hook: 'The Titan Paradox: why every era elevates and tears down its builders.',
+    cat: 'AI & Future',
+    ytId: 'KNipvLjwEiE',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #18181b 0%, #b45309 58%, #f59e0b 100%)',
+    glyph: '⚡'
+  },
+  {
+    id: 'first-sign-civilization',
+    title: 'The First Sign of Civilization Wasn\'t a Tool',
+    hook: 'Not fire or stone—what anthropologists actually point to first.',
+    cat: 'Mind & Philosophy',
+    ytId: 'ZLpbqXngcn4',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #1c1917 0%, #78350f 58%, #d97706 100%)',
+    glyph: '🦴'
+  },
+  {
+    id: 'evolution-star',
+    title: 'Evolution of a Star',
+    hook: 'From nebula collapse to supernova compressed into seconds.',
+    cat: 'Evolution in 10s',
+    ytId: 'Yb1mH5PljMA',
+    igUrl: null,
+    duration: '10s',
+    gradient: 'linear-gradient(155deg, #090d16 0%, #9333ea 58%, #f97316 100%)',
+    glyph: '✦'
+  },
+  {
+    id: 'rock-to-starship',
+    title: 'Monkey\'s Rock → Starship (10s)',
+    hook: 'Tools to orbital rockets in ten rapid seconds.',
+    cat: 'Evolution in 10s',
+    ytId: 'u75oDvBZ39U',
+    igUrl: null,
+    duration: '10s',
+    gradient: 'linear-gradient(155deg, #0f172a 0%, #1d4ed8 58%, #38bdf8 100%)',
+    glyph: '10s'
+  },
+  {
+    id: 'nuclear-war',
+    title: 'Nuclear War Wouldn\'t Wipe Out Humanity',
+    hook: 'Why extinction narratives miss how resilient human civilization actually is.',
+    cat: 'Science Myths',
+    ytId: 'OEPX1sszWSs',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #18181b 0%, #991b1b 58%, #f97316 100%)',
+    glyph: '☢'
+  },
+  {
+    id: 'stars-are-suns',
+    title: 'Stars Are Not Tiny Lights—They\'re Suns',
+    hook: 'Reframing the night sky at cosmic scale.',
+    cat: 'Science Myths',
+    ytId: 'ptGjBspp_CU',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #020617 0%, #1e3a8a 58%, #818cf8 100%)',
+    glyph: '★'
+  },
+  {
+    id: 'evolution-not-straight',
+    title: 'Evolution Was Never a Straight Line',
+    hook: 'Why the famous march-of-progress diagram gets biology backwards.',
+    cat: 'Science Myths',
+    ytId: 'Pv6_RIWY4Dw',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #052e16 0%, #15803d 58%, #84cc16 100%)',
+    glyph: '⑂'
+  },
+  {
+    id: 'religion-science-tech',
+    title: 'Religion vs Science vs Tech',
+    hook: 'Three operating systems humanity uses to make sense of reality.',
+    cat: 'Mind & Philosophy',
+    ytId: 'FOYIbSTMsV0',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #0f172a 0%, #6d28d9 58%, #ec4899 100%)',
+    glyph: '△'
+  },
+  {
+    id: 'money-vs-power',
+    title: 'Money vs Power',
+    hook: 'Where capital stops and real leverage begins.',
+    cat: 'Mind & Philosophy',
+    ytId: 'Td4nve1k_eU',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #09090b 0%, #3f3f46 58%, #eab308 100%)',
+    glyph: '$'
+  },
+  {
+    id: 'useful-delusions',
+    title: 'Civilization Runs on Useful Delusions',
+    hook: 'Why shared fictions scale better than raw truth.',
+    cat: 'Mind & Philosophy',
+    ytId: 'FHzrHoNr47M',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #111827 0%, #3730a3 58%, #2dd4bf 100%)',
+    glyph: '◈'
+  },
+  {
+    id: 'brain-karma',
+    title: 'Your Brain Made Up "Karma" So You Don\'t Panic',
+    hook: 'Why humans invent cosmic justice to cope with randomness.',
+    cat: 'Mind & Philosophy',
+    ytId: '_bxImnLtkOc',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #1f1121 0%, #7e22ce 58%, #f43f5e 100%)',
+    glyph: '∞'
+  },
+  {
+    id: 'immortality-illusion',
+    title: 'Immortality Is an Illusion',
+    hook: 'What we actually mean when we chase permanence.',
+    cat: 'Mind & Philosophy',
+    ytId: 'bKL4WVbkZVg',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #09090b 0%, #1f2937 58%, #94a3b8 100%)',
+    glyph: '∅'
+  },
+  {
+    id: 'amoral-incentives',
+    title: 'The Root Incentive Structure of Life Is Amoral',
+    hook: 'Nature optimizes for persistence, not fairness.',
+    cat: 'Mind & Philosophy',
+    ytId: 'bNMQyxqta5E',
+    igUrl: null,
+    gradient: 'linear-gradient(155deg, #18181b 0%, #4c1d95 58%, #0ea5e9 100%)',
+    glyph: 'λ'
   }
 ]
 
@@ -192,6 +368,7 @@ export const FLAGSHIP_STUDIES: Record<'neoncv' | 'gatha', FlagshipCaseStudy> = {
     highlights: [
       'End-to-end resume generation linked directly to an automatic job application tracker.',
       'Huddle rooms connect candidates applying to the same companies and roles.',
+      'Acquired cvbuilder.io to accelerate NeonCV.ai expansion.',
       'Roadmap includes deep job-position intelligence and an MCP app for ChatGPT & Claude.',
       'Product updates and demos live on a dedicated Instagram page (@neoncv.ai_)—kept separate from personal branding.'
     ],
@@ -276,8 +453,12 @@ export function resolveCompanionVideoForPost(
 }
 
 export function getCompanionVideoForProject(title: string): VideoEssay | null {
-  if (title.toLowerCase().includes('karya sutra')) {
+  const lower = title.toLowerCase()
+  if (lower.includes('karya sutra')) {
     return getVideoById('karya-sutra')
+  }
+  if (lower.includes('shipguard')) {
+    return getVideoById('shipguard-mcp')
   }
   return null
 }

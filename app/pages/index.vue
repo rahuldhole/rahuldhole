@@ -381,7 +381,7 @@ function getToolIcon(title: string) {
               </p>
               <div class="mb-5 flex flex-wrap gap-1.5">
                 <span
-                  v-for="tag in ['AI SaaS', 'Full-Stack', 'Interview Copilot', '@neoncv.ai_']"
+                  v-for="tag in ['AI SaaS', 'Full-Stack', 'cvbuilder.io', '@neoncv.ai_']"
                   :key="tag"
                   class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--rd-text-secondary)]"
                 >
@@ -472,8 +472,26 @@ function getToolIcon(title: string) {
           </button>
         </div>
 
-        <div class="mb-3.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-[var(--rd-text-tertiary)] uppercase">
-          Open-Source &amp; Developer Tools
+        <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-semibold tracking-[0.08em] text-[var(--rd-text-tertiary)] uppercase">
+            Open-Source &amp; Developer Tools
+          </span>
+          <a
+            href="https://github.com/users/rahuldhole/projects/20"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
+          >
+            <UIcon
+              name="i-simple-icons-github"
+              class="size-3"
+            />
+            OSS Roadmap
+            <UIcon
+              name="i-lucide-arrow-up-right"
+              class="size-3 text-[var(--rd-text-tertiary)]"
+            />
+          </a>
         </div>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div

@@ -523,6 +523,107 @@ defineOgImageComponent('Saas')
           </div>
         </div>
 
+        <!-- Building Next · Open Source -->
+        <div
+          v-if="showActiveTools"
+          class="flex flex-col gap-5"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-1 items-center gap-4">
+              <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
+                Building Next · Open Source
+              </h2>
+              <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
+            </div>
+            <a
+              href="https://github.com/users/rahuldhole/projects/20"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
+            >
+              <UIcon
+                name="i-simple-icons-github"
+                class="size-3.5"
+              />
+              OSS Roadmap &amp; Feature Requests
+              <UIcon
+                name="i-lucide-arrow-up-right"
+                class="size-3.5 text-[var(--rd-text-tertiary)]"
+              />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <a
+              href="https://github.com/rahuldhole/usp"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rd-glass group flex items-start gap-4 rounded-[20px] p-4 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-5"
+            >
+              <div class="grid size-11 shrink-0 place-items-center rounded-[12px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text-tertiary)]">
+                <UIcon
+                  name="i-lucide-hammer"
+                  class="size-4.5"
+                />
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="mb-1 flex items-center justify-between gap-2">
+                  <h3 class="truncate text-[15px] font-semibold tracking-tight text-[var(--rd-text)]">
+                    Unified State Protocol (USP)
+                  </h3>
+                  <span class="shrink-0 rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2 py-0.5 font-mono text-[9.5px] text-[var(--rd-text-tertiary)] uppercase">
+                    In Progress
+                  </span>
+                </div>
+                <p class="mb-2 text-[13px] leading-relaxed text-[var(--rd-text-secondary)]">
+                  Language-agnostic real-time bi-directional state sync protocol powered by a Rust/WASM CRDT &amp; HLC engine.
+                </p>
+                <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-[var(--rd-text-tertiary)]">
+                  <span>Rust · WASM · Distributed Systems</span>
+                  <UIcon
+                    name="i-lucide-arrow-up-right"
+                    class="size-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--rd-text)]"
+                  />
+                </div>
+              </div>
+            </a>
+
+            <a
+              href="https://github.com/rahuldhole/vsa"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rd-glass group flex items-start gap-4 rounded-[20px] p-4 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-5"
+            >
+              <div class="grid size-11 shrink-0 place-items-center rounded-[12px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text-tertiary)]">
+                <UIcon
+                  name="i-lucide-hammer"
+                  class="size-4.5"
+                />
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="mb-1 flex items-center justify-between gap-2">
+                  <h3 class="truncate text-[15px] font-semibold tracking-tight text-[var(--rd-text)]">
+                    Vue Server Actions (VSA)
+                  </h3>
+                  <span class="shrink-0 rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2 py-0.5 font-mono text-[9.5px] text-[var(--rd-text-tertiary)] uppercase">
+                    In Progress
+                  </span>
+                </div>
+                <p class="mb-2 text-[13px] leading-relaxed text-[var(--rd-text-secondary)]">
+                  Experimental Vue &amp; Nuxt plugin for &lt;script server&gt; blocks that compiles server exports into reactive RPC actions.
+                </p>
+                <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-[var(--rd-text-tertiary)]">
+                  <span>TypeScript · Vue · Nuxt</span>
+                  <UIcon
+                    name="i-lucide-arrow-up-right"
+                    class="size-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--rd-text)]"
+                  />
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
         <!-- More Builds & Utilities (Compact Quieter Index) -->
         <div
           v-if="showMoreBuilds && moreBuildsProjects.length > 0"

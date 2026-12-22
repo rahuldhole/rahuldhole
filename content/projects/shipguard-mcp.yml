@@ -1,0 +1,13 @@
+title: "ShipGuard MCP"
+description: "Pre-deploy release & security readiness across Jira, Confluence, and Teamwork Graph, enforced by Jira workflow gates and exposed to Rovo & IDE agents via Atlassian MCP."
+url: "https://github.com/rahuldhole/shipguard-mcp"
+date: "2026"
+category: "Actively Maintained"
+category_rank: 3
+rank: 15
+tags:
+  - "Atlassian Forge"
+  - "Rovo MCP"
+  - "Jira"
+  - "Confluence"
+  - "DevTools"

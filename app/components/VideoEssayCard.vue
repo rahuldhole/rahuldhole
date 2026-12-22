@@ -97,14 +97,14 @@ function onError() {
         {{ video.hook }}
       </p>
       <div class="flex items-center justify-between font-mono text-[10px] text-white/80">
-        <span>{{ video.ytId ? 'YouTube · IG' : 'IG Reel' }}</span>
+        <span>{{ video.ytId && video.igUrl ? 'YouTube · IG' : (video.ytId ? 'YouTube' : 'IG Reel') }}</span>
         <span
           v-if="video.companionLabel"
           class="rounded-full bg-white/15 px-2 py-0.5 font-semibold text-white backdrop-blur-sm"
         >
           {{ video.companionType === 'essay' ? 'Essay' : 'App' }}
         </span>
-        <span v-else>60s</span>
+        <span v-else>{{ video.duration || (video.cat === 'Evolution in 10s' ? '10s' : (video.isLongForm ? 'Video' : 'Short')) }}</span>
       </div>
     </div>
   </button>
