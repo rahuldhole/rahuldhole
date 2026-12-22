@@ -273,7 +273,15 @@ function getToolIcon(title: string) {
                       <span class="size-1.5 rounded-full bg-white/30" />
                       <span class="size-1.5 rounded-full bg-white/30" />
                     </div>
-                    <span class="font-mono">neoncv.ai</span>
+                    <span class="flex items-center gap-2 font-mono">
+                      <img
+                        v-if="FLAGSHIP_STUDIES.neoncv.logo"
+                        :src="FLAGSHIP_STUDIES.neoncv.logo"
+                        alt="NeonCV.ai logo"
+                        class="h-4 w-auto object-contain"
+                      >
+                      <span>neoncv.ai</span>
+                    </span>
                   </div>
                   <div class="mb-2 text-[13px] font-bold tracking-tight">AI Resume · Auto Tracker · Huddle</div>
                   <div class="space-y-1.5">
@@ -322,7 +330,15 @@ function getToolIcon(title: string) {
                       <span class="size-1.5 rounded-full bg-white/30" />
                       <span class="size-1.5 rounded-full bg-white/30" />
                     </div>
-                    <span class="font-mono">gathajewels.com</span>
+                    <span class="flex items-center gap-2 font-mono">
+                      <img
+                        v-if="FLAGSHIP_STUDIES.gatha.logo"
+                        :src="FLAGSHIP_STUDIES.gatha.logo"
+                        alt="Gatha Jewels logo"
+                        class="h-4 w-auto object-contain"
+                      >
+                      <span>gathajewels.com</span>
+                    </span>
                   </div>
                   <div class="mb-2 text-[13px] font-bold tracking-tight">Luxury Storefront · Video Try-On</div>
                   <div class="space-y-1.5">
@@ -365,7 +381,17 @@ function getToolIcon(title: string) {
             class="rd-glass flex flex-col gap-2.5 rounded-[20px] p-4.5 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
           >
             <div class="flex items-center justify-between gap-2">
-              <div class="grid size-8 place-items-center rounded-[10px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]">
+              <div
+                v-if="tool.image"
+                class="grid size-8 place-items-center overflow-hidden rounded-[10px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] p-1"
+              >
+                <img
+                  :src="tool.image"
+                  :alt="`${tool.title} icon`"
+                  class="size-full object-contain"
+                >
+              </div>
+              <div v-else class="grid size-8 place-items-center rounded-[10px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]">
                 <UIcon :name="getToolIcon(tool.title)" class="size-4" />
               </div>
               <span class="rounded-full border border-[var(--rd-glass-border)] px-2 py-0.5 font-mono text-[10px] text-[var(--rd-text-tertiary)]">
@@ -399,6 +425,10 @@ function getToolIcon(title: string) {
               </span>
             </div>
           </div>
+        </div>
+
+        <div class="mt-12">
+          <Gist :max-items="4" />
         </div>
       </div>
     </section>

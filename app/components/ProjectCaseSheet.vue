@@ -64,15 +64,24 @@ onBeforeUnmount(() => {
           </button>
 
           <div
-            class="mb-6 flex h-36 flex-col justify-end rounded-[18px] border border-white/15 p-5 text-white sm:h-40"
+            class="mb-6 flex h-36 flex-col justify-between rounded-[18px] border border-white/15 p-5 text-white sm:h-40"
             :style="study.bannerStyle"
           >
-            <span class="font-mono text-[10.5px] font-semibold tracking-[0.08em] uppercase opacity-85">
-              {{ study.badge }}
-            </span>
-            <span class="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
-              {{ study.subtitle }}
-            </span>
+            <img
+              v-if="study.logo"
+              :src="study.logo"
+              :alt="`${study.title} logo`"
+              class="h-8 w-auto self-start object-contain"
+            >
+            <div v-else />
+            <div>
+              <span class="font-mono text-[10.5px] font-semibold tracking-[0.08em] uppercase opacity-85">
+                {{ study.badge }}
+              </span>
+              <div class="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+                {{ study.subtitle }}
+              </div>
+            </div>
           </div>
 
           <h2

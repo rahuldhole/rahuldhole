@@ -168,6 +168,7 @@ export interface FlagshipCaseStudy {
   title: string
   subtitle: string
   description: string
+  logo?: string
   bannerStyle: string
   tags: string[]
   highlights: string[]
@@ -183,6 +184,7 @@ export const FLAGSHIP_STUDIES: Record<'neoncv' | 'gatha', FlagshipCaseStudy> = {
     badge: 'Commercial Product · Founder',
     title: 'NeonCV.ai',
     subtitle: 'AI Career Copilot & Resume Platform',
+    logo: 'https://neoncv.ai/logo.svg',
     description:
       'NeonCV.ai turns a tedious job hunt into a streamlined workflow. Generate tailored, ATS-ready resumes, auto-track every application the moment a CV is built, connect with aspirants targeting the same role through Huddle, and prepare with an AI interview assistant.',
     bannerStyle: 'background: linear-gradient(135deg, #0b1120 0%, #1d4ed8 55%, #6d28d9 100%)',
@@ -203,6 +205,7 @@ export const FLAGSHIP_STUDIES: Record<'neoncv' | 'gatha', FlagshipCaseStudy> = {
     badge: 'Client Project · End-to-End',
     title: 'Gatha Jewels',
     subtitle: 'Luxury Jewellery Storefront & Video Try-On',
+    logo: 'https://gathajewels.com/wp-content/themes/gatha-jewellery/assets/logo-dark.png',
     description:
       'A bespoke, high-end e-commerce platform engineered from the ground up for Gatha Jewels. Built on WooCommerce with a custom luxury theme, tailored plugins, and an immersive Video Try-On (VTO) experience designed to showcase traditional Indian craftsmanship online.',
     bannerStyle: 'background: linear-gradient(135deg, #1c1917 0%, #78350f 60%, #b45309 100%)',

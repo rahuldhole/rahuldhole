@@ -72,107 +72,136 @@ if (seoImageUrl) {
 </script>
 
 <template>
-  <UContainer v-if="post">
-    <UPageHeader :title="post.title" :description="post.description">
-      <template #headline>
-        <UBadge v-bind="post.badge" variant="subtle" />
-        <span class="text-muted">&middot;</span>
-        <time class="text-muted">{{ new Date(post.date).toLocaleDateString('en', {
-          year: 'numeric', month: 'short', day:
-            'numeric'
-        }) }}</time>
-      </template>
-
-      <div class="flex flex-wrap items-center gap-3 mt-4">
-        <UButton v-for="(author, index) in post.authors" :key="index" :to="author.to" color="neutral" variant="subtle"
-          target="_blank" size="sm">
-          <UAvatar v-bind="author.avatar" alt="Author avatar" size="2xs" />
-
-          {{ author.name }}
-        </UButton>
-        <UButton
-          v-if="companionVideo"
-          color="neutral"
-          variant="outline"
-          size="sm"
-          icon="i-lucide-play"
-          @click="activeVideo = companionVideo"
+  <section v-if="post" class="py-14 sm:py-20">
+    <div class="rd-container max-w-5xl">
+      <div class="mb-8">
+        <NuxtLink
+          to="/blog"
+          class="mb-6 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
         >
-          Watch 60s Short
-        </UButton>
-      </div>
-    </UPageHeader>
+          <UIcon name="i-lucide-arrow-left" class="size-3.5" />
+          Back to Writing
+        </NuxtLink>
 
-    <VideoTheaterModal :video="activeVideo" @close="activeVideo = null" />
-
-    <UPage>
-      <UPageBody>
-        <ContentRenderer v-if="post" :value="post" />
-
-        <section class="giscus-section">
-          <h2 class="giscus-heading">
-            <UIcon name="i-lucide-message-circle" class="giscus-heading-icon" />
-            Comments
-          </h2>
-          <Giscus repo="rahuldhole/rahuldhole" repo-id="MDEwOlJlcG9zaXRvcnkzNTY4NDAyMDM=" category="rahuldhole.com"
-            category-id="DIC_kwDOFUTzC84C4BDB" mapping="pathname" strict="0" reactions-enabled="1" emit-metadata="1"
-            input-position="top" :theme="giscusTheme" lang="en" loading="lazy" />
-        </section>
-
-        <USeparator v-if="surround?.length" />
-
-        <div v-if="surround?.length" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 mt-8">
-          <template v-for="(link, index) in surround" :key="index">
-            <NuxtLink v-if="link" :to="link.path" class="group relative bg-white dark:bg-zinc-900 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border border-gray-100 dark:border-zinc-800 hover:shadow-2xl transition-all duration-500 flex flex-col h-full">
-              <div class="aspect-[16/9] overflow-hidden relative border-b border-gray-100 dark:border-zinc-800">
-                <BlogImageComponent v-if="(link as any).imageComponent" :imageComponent="(link as any).imageComponent" :fallbackTitle="link.title" :fallbackDescription="link.description" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-                <img v-else-if="(link as any).seoImage" :src="(link as any).seoImage?.src || (link as any).seoImage" :alt="link.title" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-                <img v-else-if="link.image" :src="(link as any).image?.src || link.image" :alt="link.title" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-              </div>
-              <div class="p-5 md:p-6 flex flex-col gap-2 flex-1 justify-center">
-                <div class="flex items-center gap-2 text-gray-400" :class="index === 0 ? '' : 'justify-end'">
-                  <UIcon v-if="index === 0" name="i-lucide-arrow-left" class="size-4" />
-                  <span class="text-[10px] font-bold uppercase tracking-widest">{{ index === 0 ? 'Previous' : 'Next' }}</span>
-                  <UIcon v-if="index === 1" name="i-lucide-arrow-right" class="size-4" />
-                </div>
-                <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors line-clamp-2" :class="index === 0 ? '' : 'text-right'">{{ link.title }}</h3>
-                <p class="text-sm text-gray-500 line-clamp-2" :class="index === 0 ? '' : 'text-right'">{{ link.description }}</p>
-              </div>
-            </NuxtLink>
-            <div v-else class="hidden sm:block"></div>
-          </template>
+        <div class="mb-4 flex flex-wrap items-center gap-2.5">
+          <span
+            v-if="post.badge?.label"
+            class="rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-3 py-1 font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[var(--rd-text-secondary)] uppercase"
+          >
+            {{ post.badge.label }}
+          </span>
+          <time class="font-mono text-xs text-[var(--rd-text-tertiary)]">
+            {{ new Date(post.date).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' }) }}
+          </time>
         </div>
-      </UPageBody>
 
-      <template v-if="post?.body?.toc?.links?.length" #right>
-        <UContentToc :links="post.body.toc.links" />
-      </template>
-    </UPage>
-  </UContainer>
+        <h1 class="mb-4 text-3xl leading-tight font-bold tracking-[-0.035em] text-[var(--rd-text)] sm:text-5xl">
+          {{ post.title }}
+        </h1>
+        <p class="max-w-3xl text-base leading-relaxed text-[var(--rd-text-secondary)] sm:text-lg">
+          {{ post.description }}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-2.5">
+          <a
+            v-for="(author, index) in post.authors"
+            :key="index"
+            :href="author.to"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] py-1 pr-3 pl-1 text-xs font-medium text-[var(--rd-text)] transition hover:border-[var(--rd-glass-border-strong)] hover:bg-[var(--rd-surface-hover)]"
+          >
+            <UAvatar v-bind="author.avatar" alt="Author avatar" size="2xs" />
+            <span>{{ author.name }}</span>
+          </a>
+
+          <button
+            v-if="companionVideo"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full bg-[var(--rd-accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
+            @click="activeVideo = companionVideo"
+          >
+            <UIcon name="i-lucide-play" class="size-3.5 fill-current" />
+            Watch 60s Short
+          </button>
+        </div>
+      </div>
+
+      <VideoTheaterModal :video="activeVideo" @close="activeVideo = null" />
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_220px]">
+        <div class="min-w-0">
+          <article class="rd-glass prose prose-zinc dark:prose-invert max-w-none rounded-[28px] p-6 sm:p-10">
+            <ContentRenderer v-if="post" :value="post" />
+          </article>
+
+          <section class="rd-glass giscus-section rounded-[24px] p-6 sm:p-8">
+            <h2 class="giscus-heading">
+              <UIcon name="i-lucide-message-circle" class="giscus-heading-icon" />
+              Comments
+            </h2>
+            <Giscus repo="rahuldhole/rahuldhole" repo-id="MDEwOlJlcG9zaXRvcnkzNTY4NDAyMDM=" category="rahuldhole.com"
+              category-id="DIC_kwDOFUTzC84C4BDB" mapping="pathname" strict="0" reactions-enabled="1" emit-metadata="1"
+              input-position="top" :theme="giscusTheme" lang="en" loading="lazy" />
+          </section>
+
+          <div v-if="surround?.length" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+            <template v-for="(link, index) in surround" :key="index">
+              <NuxtLink
+                v-if="link"
+                :to="link.path"
+                class="rd-glass group flex h-full flex-col overflow-hidden rounded-[22px] transition duration-300 hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
+              >
+                <div class="relative aspect-[16/9] overflow-hidden border-b border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)]">
+                  <BlogImageComponent v-if="(link as any).imageComponent" :imageComponent="(link as any).imageComponent" :fallbackTitle="link.title" :fallbackDescription="link.description" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <img v-else-if="(link as any).seoImage" :src="(link as any).seoImage?.src || (link as any).seoImage" :alt="link.title" class="size-full object-cover transition-transform duration-700 group-hover:scale-105">
+                  <img v-else-if="link.image" :src="(link as any).image?.src || link.image" :alt="link.title" class="size-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex flex-1 flex-col justify-center gap-1.5 p-5">
+                  <div class="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.08em] text-[var(--rd-text-tertiary)] uppercase" :class="index === 0 ? '' : 'justify-end'">
+                    <UIcon v-if="index === 0" name="i-lucide-arrow-left" class="size-3.5" />
+                    <span>{{ index === 0 ? 'Previous' : 'Next' }}</span>
+                    <UIcon v-if="index === 1" name="i-lucide-arrow-right" class="size-3.5" />
+                  </div>
+                  <h3 class="line-clamp-2 text-base font-bold tracking-tight text-[var(--rd-text)]" :class="index === 0 ? '' : 'text-right'">{{ link.title }}</h3>
+                  <p class="line-clamp-2 text-xs leading-relaxed text-[var(--rd-text-secondary)]" :class="index === 0 ? '' : 'text-right'">{{ link.description }}</p>
+                </div>
+              </NuxtLink>
+              <div v-else class="hidden sm:block" />
+            </template>
+          </div>
+        </div>
+
+        <aside v-if="post?.body?.toc?.links?.length" class="hidden lg:block">
+          <div class="sticky top-24">
+            <UContentToc :links="post.body.toc.links" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
 </template>
 
 <style scoped>
 .giscus-section {
-  margin-top: 3rem;
-  margin-bottom: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--ui-border);
+  margin-top: 2rem;
 }
 
 .giscus-heading {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  margin-bottom: 1.5rem;
-  color: var(--ui-text-highlighted);
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  color: var(--rd-text);
 }
 
 .giscus-heading-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--ui-primary);
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--rd-text-secondary);
 }
 
 :deep(a code) {

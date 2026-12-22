@@ -32,31 +32,62 @@ const { data: files } = useLazyAsyncData('search', () => Promise.all([
 })
 
 const links = [{
-  label: 'Docs',
-  icon: 'i-lucide-book',
-  to: '/docs/getting-started'
+  label: 'Projects',
+  icon: 'i-lucide-folder',
+  to: '/projects'
 }, {
-  label: 'Pricing',
-  icon: 'i-lucide-credit-card',
-  to: '/pricing'
+  label: 'Watch',
+  icon: 'i-lucide-play-circle',
+  to: '/watch'
 }, {
   label: 'Blog',
   icon: 'i-lucide-pencil',
   to: '/blog'
+}, {
+  label: 'About',
+  icon: 'i-lucide-user',
+  to: '/about'
+}, {
+  label: 'Contact',
+  icon: 'i-lucide-mail',
+  to: '/contact'
 }]
+
+const handleError = () => clearError({ redirect: '/' })
 </script>
 
 <template>
-  <div>
+  <div class="rd-ambient flex flex-col">
     <AppHeader />
 
-    <UMain>
-      <UContainer>
-        <UPage>
-          <UError :error="error" />
-        </UPage>
-      </UContainer>
-    </UMain>
+    <main class="flex flex-1 items-center justify-center px-6 py-20">
+      <div class="rd-glass w-full max-w-md rounded-[28px] p-8 text-center sm:p-10">
+        <div class="mb-3 font-mono text-xs font-semibold tracking-[0.12em] text-[var(--rd-text-tertiary)] uppercase">
+          Error {{ error.statusCode || 404 }}
+        </div>
+        <h1 class="mb-3 text-3xl font-bold tracking-[-0.03em] text-[var(--rd-text)]">
+          {{ error.statusCode === 404 ? 'Page not found' : 'Something went wrong' }}
+        </h1>
+        <p class="mb-7 text-sm leading-relaxed text-[var(--rd-text-secondary)]">
+          {{ error.statusMessage || 'The page you are looking for does not exist or may have moved.' }}
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
+            @click="handleError"
+          >
+            Back to Home
+          </button>
+          <NuxtLink
+            to="/projects"
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
+          >
+            Browse Projects
+          </NuxtLink>
+        </div>
+      </div>
+    </main>
 
     <AppFooter />
 
