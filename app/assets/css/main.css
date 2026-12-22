@@ -5,7 +5,7 @@
 
 @theme static {
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Public Sans', 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-green-50: #EFFDF5;
   --color-green-100: #D9FBE8;

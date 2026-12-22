@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { getCompanionVideoForPost, type VideoEssay } from '~/data/videos'
+
 const route = useRoute()
 const colorMode = useColorMode()
+const activeVideo = ref<VideoEssay | null>(null)
+const companionVideo = computed(() => getCompanionVideoForPost(route.path))
 
 const giscusTheme = computed(() => colorMode.value === 'dark' ? 'dark' : 'light')
 
@@ -86,8 +90,20 @@ if (seoImageUrl) {
 
           {{ author.name }}
         </UButton>
+        <UButton
+          v-if="companionVideo"
+          color="neutral"
+          variant="outline"
+          size="sm"
+          icon="i-lucide-play"
+          @click="activeVideo = companionVideo"
+        >
+          Watch 60s Short
+        </UButton>
       </div>
     </UPageHeader>
+
+    <VideoTheaterModal :video="activeVideo" @close="activeVideo = null" />
 
     <UPage>
       <UPageBody>

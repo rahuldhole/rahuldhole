@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { VIDEO_CATEGORIES, VIDEO_ESSAYS, type VideoCategory, type VideoEssay } from '~/data/videos'
 
+const route = useRoute()
+const router = useRouter()
+
 useSeoMeta({
   title: '60-Second Visual Essays',
   ogTitle: '60-Second Visual Essays | Rahul Dhole',
@@ -9,8 +12,30 @@ useSeoMeta({
   keywords: 'Rahul Dhole videos, AI endgame short, philosophy reels, science myths shorts, visual essays, Karya Sutra'
 })
 
-const selectedCat = ref<VideoCategory>('All')
-const activeVideo = ref<VideoEssay | null>(null)
+defineOgImageComponent('Saas')
+
+const initialCat = VIDEO_CATEGORIES.includes(route.query.cat as VideoCategory)
+  ? (route.query.cat as VideoCategory)
+  : 'All'
+
+const selectedCat = ref<VideoCategory>(initialCat)
+const activeVideo = ref<VideoEssay | null>(
+  VIDEO_ESSAYS.find(v => v.id === route.query.v) || null
+)
+
+watch(selectedCat, (cat) => {
+  const query = { ...route.query }
+  if (cat === 'All') delete query.cat
+  else query.cat = cat
+  router.replace({ query })
+})
+
+watch(activeVideo, (video) => {
+  const query = { ...route.query }
+  if (video) query.v = video.id
+  else delete query.v
+  router.replace({ query })
+})
 
 const filteredVideos = computed(() => {
   if (selectedCat.value === 'All') return VIDEO_ESSAYS
