@@ -1,10 +1,10 @@
 <template>
-  <div>
+  <div class="rd-ambient flex flex-col">
     <AppHeader />
 
-    <UMain>
+    <main class="flex-1">
       <slot />
-    </UMain>
+    </main>
 
     <AppFooter />
   </div>

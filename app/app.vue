@@ -2,7 +2,7 @@
 const route = useRoute()
 const colorMode = useColorMode()
 
-const color = computed(() => colorMode.value === 'dark' ? '#020618' : 'white')
+const color = computed(() => colorMode.value === 'dark' ? '#09090b' : '#faf9f6')
 
 useHead({
   meta: [
@@ -46,7 +46,9 @@ useHead({
         'jobTitle': 'Full-Stack Engineer',
         'sameAs': [
           'https://linkedin.com/in/dholerahul',
-          'https://github.com/rahuldhole'
+          'https://github.com/rahuldhole',
+          'https://www.youtube.com/@rahuldhole-official',
+          'https://www.instagram.com/rahul_dhole_/'
         ],
         'image': 'https://rahuldhole.com/profile.png'
       })
@@ -81,6 +83,10 @@ const links = [{
   icon: 'i-lucide-folder',
   to: '/projects'
 }, {
+  label: 'Watch',
+  icon: 'i-lucide-play-circle',
+  to: '/watch'
+}, {
   label: 'Blog',
   icon: 'i-lucide-pencil',
   to: '/blog'
@@ -88,6 +94,10 @@ const links = [{
   label: 'About',
   icon: 'i-lucide-user',
   to: '/about'
+}, {
+  label: 'Contact',
+  icon: 'i-lucide-mail',
+  to: '/contact'
 }]
 
 const { open } = useContentSearch()

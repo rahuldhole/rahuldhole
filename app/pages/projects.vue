@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import {
+  getCompanionVideoForProject,
+  getFlagshipStudyByTitle,
+  type FlagshipCaseStudy,
+  type VideoEssay
+} from '~/data/videos'
+
 const { data: page } = await useAsyncData('projects-page', () => {
   return queryCollection('projectsPage').path('/projects').first()
 })
@@ -25,8 +32,8 @@ const categories = [
 const groupedProjects = computed(() => {
   const currentProjects = projects.value
   if (!currentProjects) return []
-  
-  return categories.map(cat => {
+
+  return categories.map((cat) => {
     return {
       name: cat,
       items: currentProjects
@@ -35,6 +42,9 @@ const groupedProjects = computed(() => {
     }
   }).filter(c => c.items.length > 0)
 })
+
+const activeStudy = ref<FlagshipCaseStudy | null>(null)
+const activeVideo = ref<VideoEssay | null>(null)
 
 useSeoMeta({
   title: page.value?.seo?.title || page.value?.title,
@@ -46,90 +56,204 @@ useSeoMeta({
 </script>
 
 <template>
-  <UPage v-if="page">
-    <UPageHero
-      :title="page.title"
-      :description="page.description"
-      :links="page.links"
-      :ui="{
-        title: '!mx-0 text-left',
-        description: '!mx-0 text-left',
-        links: 'justify-start'
-      }"
-    />
-    <UPageSection
-      :ui="{
-        container: '!pt-0 pb-24 max-w-7xl mx-auto'
-      }"
-    >
-      <div v-if="projects" class="flex flex-col">
-        <div class="flex flex-col gap-16 md:gap-24">
-          <div v-for="category in groupedProjects" :key="category.name" class="flex flex-col gap-6 md:gap-8">
-          
+  <section v-if="page" class="py-16 sm:py-20">
+    <div class="rd-container">
+      <div class="mb-14 max-w-3xl">
+        <div class="mb-3 font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase">
+          Selected Work · Portfolio
+        </div>
+        <h1 class="mb-4 text-4xl font-bold tracking-[-0.04em] text-[var(--rd-text)] sm:text-5xl">
+          {{ page.title }}
+        </h1>
+        <p class="mb-7 max-w-2xl text-base leading-relaxed text-[var(--rd-text-secondary)]">
+          {{ page.description }}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="mailto:mail@rahuldhole.com"
+            class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--rd-accent-ink)] transition hover:-translate-y-0.5 hover:opacity-90"
+          >
+            Get in touch
+          </a>
+          <a
+            href="https://github.com/rahuldhole"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:-translate-y-0.5 hover:bg-[var(--rd-surface-hover)]"
+          >
+            View on GitHub
+            <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+          </a>
+        </div>
+      </div>
+
+      <div v-if="projects" class="flex flex-col gap-16 sm:gap-20">
+        <div v-for="category in groupedProjects" :key="category.name" class="flex flex-col gap-6">
           <div class="flex items-center gap-4">
-            <h2 class="text-2xl md:text-4xl font-black tracking-tight text-gray-900 dark:text-white uppercase">
+            <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase">
               {{ category.name }}
             </h2>
-            <div class="h-[1px] flex-1 bg-gray-200 dark:bg-zinc-800"></div>
+            <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
           </div>
 
-          <div v-if="category.name === 'Commercial Products' || category.name === 'Client Projects'" class="grid grid-cols-1 gap-6">
-            <div v-for="project in category.items" :key="project.title" class="group relative bg-white dark:bg-zinc-900 rounded-[2rem] lg:rounded-[3rem] p-6 md:p-10 flex flex-col md:flex-row gap-8 border border-gray-100 dark:border-zinc-800 transition-all hover:shadow-2xl hover:border-primary/20 overflow-hidden">
-              <div class="absolute -right-40 -top-40 size-96 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
-              
-              <div class="flex-1 relative z-10 flex flex-col justify-center">
-                <div class="flex items-center gap-4 mb-4">
-                  <img v-if="project.image" :src="project.image" class="h-12 w-auto object-contain drop-shadow-md" alt="logo" />
-                  <h3 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">{{ project.title }}</h3>
+          <div v-if="category.name === 'Commercial Products' || category.name === 'Client Projects'" class="grid grid-cols-1 gap-5">
+            <div
+              v-for="project in category.items"
+              :key="project.title"
+              class="rd-glass group relative overflow-hidden rounded-[28px] p-6 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-9"
+            >
+              <div class="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div class="max-w-2xl flex-1">
+                  <div class="mb-4 flex items-center gap-3.5">
+                    <img
+                      v-if="project.image"
+                      :src="project.image"
+                      :alt="`${project.title} logo`"
+                      class="h-10 w-auto max-w-[140px] object-contain"
+                    >
+                    <h3 class="text-2xl font-bold tracking-tight text-[var(--rd-text)] sm:text-4xl">
+                      {{ project.title }}
+                    </h3>
+                  </div>
+
+                  <p class="mb-5 text-[15px] leading-relaxed text-[var(--rd-text-secondary)]">
+                    {{ getFlagshipStudyByTitle(project.title)?.description || project.description }}
+                  </p>
+
+                  <div class="mb-6 flex flex-wrap gap-2">
+                    <span
+                      v-for="tag in project.tags?.filter(Boolean).slice(0, 4)"
+                      :key="tag"
+                      class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-3 py-1 text-xs font-medium text-[var(--rd-text-secondary)]"
+                    >
+                      {{ tag }}
+                    </span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-3">
+                    <a
+                      :href="project.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
+                    >
+                      Visit Product
+                      <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+                    </a>
+
+                    <button
+                      v-if="getFlagshipStudyByTitle(project.title)"
+                      type="button"
+                      class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
+                      @click="activeStudy = getFlagshipStudyByTitle(project.title)"
+                    >
+                      Case Study
+                      <UIcon name="i-lucide-arrow-right" class="size-4" />
+                    </button>
+
+                    <a
+                      v-if="getFlagshipStudyByTitle(project.title)?.socialUrl"
+                      :href="getFlagshipStudyByTitle(project.title)?.socialUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--rd-glass-border)] px-3.5 py-2 text-xs font-medium text-[var(--rd-text-secondary)] transition hover:border-[var(--rd-glass-border-strong)] hover:text-[var(--rd-text)]"
+                    >
+                      <UIcon name="i-simple-icons-instagram" class="size-3.5" />
+                      {{ getFlagshipStudyByTitle(project.title)?.socialLabel }}
+                    </a>
+                  </div>
                 </div>
-                
-                <p class="text-gray-500 dark:text-gray-400 text-base md:text-lg leading-relaxed mb-6">
+              </div>
+            </div>
+          </div>
+
+          <div v-else class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div
+              v-for="project in category.items"
+              :key="project.title"
+              class="rd-glass group flex flex-col overflow-hidden rounded-[22px] p-4 transition hover:-translate-y-1 hover:border-[var(--rd-glass-border-strong)]"
+            >
+              <a
+                v-if="project.imageComponent || project.image"
+                :href="project.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative mb-4 block aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)]"
+              >
+                <ProjectImageComponent
+                  v-if="project.imageComponent"
+                  :image-component="project.imageComponent"
+                  :fallback-title="project.title"
+                  :fallback-description="project.description"
+                  class="absolute inset-0 size-full transition-transform duration-500 group-hover:scale-105"
+                />
+                <img
+                  v-else-if="project.image"
+                  :src="project.image"
+                  :alt="project.title"
+                  class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                >
+              </a>
+
+              <div class="flex flex-1 flex-col px-1 pb-1">
+                <div class="mb-2 flex items-start justify-between gap-2">
+                  <a
+                    :href="project.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-lg font-bold tracking-tight text-[var(--rd-text)] transition hover:underline"
+                  >
+                    {{ project.title }}
+                  </a>
+                  <UIcon v-if="project.pinned" name="i-lucide-pin" class="mt-1 size-4 shrink-0 text-[var(--rd-text-tertiary)]" />
+                </div>
+
+                <p class="mb-5 flex-1 text-[13.5px] leading-relaxed text-[var(--rd-text-secondary)]">
                   {{ project.description }}
                 </p>
-                <div class="flex flex-wrap gap-2 mb-6">
-                  <UBadge v-for="tag in project.tags?.slice(0, 4)" :key="tag" :label="tag" variant="subtle" class="rounded-full bg-gray-100 dark:bg-zinc-800" />
-                </div>
-                <div class="inline-flex items-center gap-2 text-sm font-bold tracking-widest uppercase text-primary group-hover:gap-4 transition-all">
-                  VISIT PRODUCT <UIcon name="i-lucide-arrow-right" class="size-4" />
-                </div>
-              </div>
-              
-              <NuxtLink :to="project.url" target="_blank" class="absolute inset-0 z-20" aria-label="View Project" />
-            </div>
-          </div>
 
-          <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div v-for="project in category.items" :key="project.title" class="group relative bg-white dark:bg-zinc-900 rounded-[1.5rem] md:rounded-[2rem] p-4 border border-gray-100 dark:border-zinc-800 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col">
-              <div v-if="project.imageComponent || project.image" class="w-full aspect-[16/9] mb-4 rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 relative">
-                 <ProjectImageComponent v-if="project.imageComponent" :imageComponent="project.imageComponent" :fallbackTitle="project.title" :fallbackDescription="project.description" class="absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-105" />
-                 <img v-else-if="project.image" :src="project.image" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" :alt="project.title" />
-              </div>
-              <div class="px-2 pb-2 flex-1 flex flex-col">
-                <div class="flex justify-between items-start mb-3">
-                  <h3 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary transition-colors">{{ project.title }}</h3>
-                  <UIcon v-if="project.pinned" name="i-lucide-pin" class="text-primary size-4 shrink-0 mt-1" />
-                </div>
-                <p class="text-sm text-gray-500 dark:text-gray-400 flex-1 mb-6">{{ project.description }}</p>
-                
-                <div class="flex items-center justify-between mt-auto">
-                  <div class="flex flex-wrap gap-2">
-                    <UBadge v-for="tag in project.tags?.slice(0, 2)" :key="tag" :label="tag" size="xs" variant="subtle" class="rounded-full" />
+                <div class="mt-auto flex items-center justify-between gap-2 border-t border-[var(--rd-glass-border)] pt-3">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span
+                      v-for="tag in project.tags?.filter(Boolean).slice(0, 2)"
+                      :key="tag"
+                      class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--rd-text-secondary)]"
+                    >
+                      {{ tag }}
+                    </span>
                   </div>
-                  <UIcon name="i-lucide-external-link" class="size-4 text-gray-400 group-hover:text-primary transition-colors" />
+
+                  <button
+                    v-if="getCompanionVideoForProject(project.title)"
+                    type="button"
+                    class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
+                    @click="activeVideo = getCompanionVideoForProject(project.title)"
+                  >
+                    <UIcon name="i-lucide-play" class="size-3 fill-current" />
+                    Watch Reel
+                  </button>
+                  <a
+                    v-else
+                    :href="project.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
+                  >
+                    Visit <UIcon name="i-lucide-arrow-up-right" class="size-3.5" />
+                  </a>
                 </div>
               </div>
-              
-              <NuxtLink :to="project.url" target="_blank" class="absolute inset-0" aria-label="View Project" />
             </div>
-          </div>
-
           </div>
         </div>
-        
-        <div class="mt-4 md:mt-6">
+
+        <div class="mt-4">
           <Gist />
         </div>
       </div>
-    </UPageSection>
-  </UPage>
+    </div>
+
+    <ProjectCaseSheet :study="activeStudy" @close="activeStudy = null" />
+    <VideoTheaterModal :video="activeVideo" @close="activeVideo = null" />
+  </section>
 </template>
