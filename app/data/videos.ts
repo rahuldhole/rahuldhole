@@ -220,7 +220,7 @@ export const FLAGSHIP_STUDIES: Record<'neoncv' | 'gatha', FlagshipCaseStudy> = {
   }
 }
 
-function getVideoById(id: string): VideoEssay | null {
+export function getVideoById(id: string): VideoEssay | null {
   return VIDEO_ESSAYS.find(v => v.id === id) || null
 }
 

@@ -18,6 +18,9 @@ imageComponent:
 
 For centuries, economic disruption just shuffled people up and down the social pyramid. Artificial intelligence is the first force that threatens to flatten the cognitive pyramid altogether.
 
+::video-embed{id="ai-endgame"}
+::
+
 To see why AI breaks the historical pattern, look at two forces that reshaped societies long before software existed: **invaders** and **migrants**.
 
 * **Top-Down Displacement (Invaders):** When an invading force conquered a territory, it displaced the ruling class. Kings became nobles, nobles became landowners, and landowners became commoners. Sociologist **Vilfredo Pareto** formalized a version of this in his *Circulation of Elites*, showing how new counter-elites periodically overthrow and demote the old aristocracy. The pressure came strictly from the top.
