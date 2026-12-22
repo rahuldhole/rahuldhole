@@ -1,18 +1,18 @@
 title: About Me
 seo:
-  title: About Rahul Dhole | Full-Stack Engineer in Paris
-  description: Learn about Rahul Dhole, a Full-Stack Engineer based in Paris specializing in Ruby on Rails, Vue.js, and Cloud DevOps. Discover his engineering philosophy and journey.
-  keywords: Rahul Dhole about, Full-Stack Engineer biography, Ruby on Rails developer Paris, Nuxt developer, engineering philosophy
+  title: About Rahul Dhole | Full-Stack Generalist, Product Builder & Systems Engineer
+  description: Learn about Rahul Dhole, a Full-Stack Generalist, Product Builder & Systems Engineer in Paris shipping across TypeScript (React/Next.js, Vue/Nuxt), Ruby on Rails, Python, PHP, and Cloud/Linux infrastructure.
+  keywords: Rahul Dhole about, Full-Stack Generalist Paris, Product Builder, Systems Engineer, TypeScript, React, Next.js, Vue, Nuxt, Ruby on Rails, Python, PHP, Cloud DevOps
 content: |
-  Hi, I'm **Rahul Dhole**, a Full-Stack Engineer based in Paris, France. With an M.Sc. in Computer Science from Paul Sabatier University, I've spent years building full-stack web applications and developer tools that prioritize clean architecture, developer experience, and scalability.
+  Hi, I'm **Rahul Dhole**, a Full-Stack Generalist, Product Builder & Systems Engineer based in Paris, France. With an M.Sc. in Computer Science from Paul Sabatier University, I've spent years shipping full-stack web products, developer tools, and resilient infrastructure that prioritize clean architecture, sharp developer experience, and scalability.
 
-  My journey has taken me through telecom security engineering, independent full-stack development, and open-source tooling. I thrive at the intersection of backend reliability and frontend polish.
+  My journey spans telecom security engineering, independent product building, client e-commerce platforms, and open-source tooling. I thrive at the intersection of backend reliability, systems ownership, and frontend polish.
 
   ### My Engineering Philosophy
 
-  I believe in **API-first, modular design** and **ownership-driven engineering**. I focus on improving developer experience (DX), building reliable systems at scale, and delivering end-to-end with Agile discipline.
+  I believe in **API-first, modular design** and **ownership-driven engineering**. I focus on improving developer experience (DX), building reliable systems at scale, and delivering end-to-end from bare metal to UI polish.
 
-  My toolkit centers around **Ruby on Rails**, **Vue.js / Nuxt**, **TypeScript**, and **PostgreSQL**, backed by DevOps practices with Docker, Kubernetes, and cloud infrastructure (AWS, GCP).
+  I'm stack-agnostic by design—shipping across **TypeScript (React/Next.js, Vue/Nuxt)**, **Ruby on Rails**, **Python**, **PHP**, and **PostgreSQL**, backed by DevOps practices with Docker, Kubernetes, Linux homelabbing, and cloud infrastructure (AWS, GCP, Cloudflare).
 
   ### What Drives Me
 
@@ -23,7 +23,7 @@ content: |
   When I'm not engineering, you'll find me exploring Paris, contributing to open-source projects, or experimenting with new tools and frameworks. I also enjoy sharing knowledge through blog posts on [Dev.to](https://dev.to/rahuldhole).
 
   Feel free to check out my [projects](/projects), read my [blog](/blog), or [get in touch](mailto:mail@rahuldhole.com)! If you want to chat directly, you can also [Book a Call](https://calendly.com/rahuldhole/rdv).
-description: Full-Stack Engineer based in Paris, France — passionate about developer experience, scalable architecture, and building tools that make a difference.
+description: Full-Stack Generalist, Product Builder & Systems Engineer based in Paris, France — owning systems end-to-end across web, AI, and infrastructure.
 images:
   - src: https://placehold.co/600x400/1e293b/white?text=Life
     alt: life
