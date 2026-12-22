@@ -24,7 +24,7 @@ const { data: projects } = await useAsyncData('projects', () => {
   return queryCollection('projects').all()
 })
 
-const PROJECT_FILTERS = ['All', 'Flagships', 'Active Tools', 'Micro Apps', 'More Builds'] as const
+const PROJECT_FILTERS = ['All', 'Flagships', 'Active Tools', 'More Builds', 'Micro Apps'] as const
 type ProjectFilter = typeof PROJECT_FILTERS[number]
 
 function isSpotlightProject(title: string) {
@@ -523,11 +523,6 @@ defineOgImageComponent('Saas')
           </div>
         </div>
 
-        <!-- Gist Micro Apps ("Software Reels") -->
-        <div v-if="showMicroApps">
-          <Gist />
-        </div>
-
         <!-- More Builds & Utilities (Compact Quieter Index) -->
         <div
           v-if="showMoreBuilds && moreBuildsProjects.length > 0"
@@ -591,6 +586,11 @@ defineOgImageComponent('Saas')
               </div>
             </a>
           </div>
+        </div>
+
+        <!-- Gist Micro Apps ("Software Reels") -->
+        <div v-if="showMicroApps">
+          <Gist />
         </div>
       </div>
     </div>
