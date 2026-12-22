@@ -31,7 +31,7 @@ const { data: projects } = await useAsyncData('projects', () => {
   return queryCollection('projects').all()
 })
 
-const PROJECT_FILTERS = ['All', 'Flagships', 'R&D & Client', 'Dev Tools', 'Micro Apps'] as const
+const PROJECT_FILTERS = ['All', 'Flagships', 'R&D', 'Client', 'Dev Tools', 'Micro Apps'] as const
 type ProjectFilter = typeof PROJECT_FILTERS[number]
 
 const initialFilter = PROJECT_FILTERS.includes(route.query.filter as ProjectFilter)
@@ -108,7 +108,8 @@ function getPluginIcon(title: string) {
 }
 
 const showFlagships = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Flagships')
-const showRdAndClient = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'R&D & Client')
+const showRd = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'R&D')
+const showClient = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Client')
 const showLearningAndInfra = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Dev Tools')
 const showDevPlugins = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Dev Tools')
 const showMicroApps = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Micro Apps')
@@ -119,9 +120,11 @@ const visibleCountLabel = computed(() => {
     const count = (neoncvProject.value ? 1 : 0) + flagshipRowProjects.value.length
     return `${count} flagship builds`
   }
-  if (selectedFilter.value === 'R&D & Client') {
-    const count = RD_PROJECTS.length + (gathaProject.value ? 1 : 0)
-    return `${count} R&D & client builds`
+  if (selectedFilter.value === 'R&D') {
+    return `${RD_PROJECTS.length} R&D projects`
+  }
+  if (selectedFilter.value === 'Client') {
+    return `${gathaProject.value ? 1 : 0} client project`
   }
   if (selectedFilter.value === 'Dev Tools') {
     const count = learningAndInfraProjects.value.length + devPluginProjects.value.length + friendProjects.value.length
@@ -457,13 +460,11 @@ defineOgImageComponent('Saas')
           </div>
         </div>
 
-        <!-- Tier 2 · R&D & Client Work -->
+        <!-- Systems & Language R&D -->
         <div
-          v-if="showRdAndClient"
-          class="flex flex-col gap-12"
+          v-if="showRd"
+          class="flex flex-col gap-6"
         >
-          <!-- Systems & Language R&D -->
-          <div class="flex flex-col gap-6">
             <div class="flex items-center gap-4">
               <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
                 Systems &amp; Language R&amp;D
@@ -510,11 +511,11 @@ defineOgImageComponent('Saas')
             </div>
           </div>
 
-          <!-- Client Work: Gatha Jewels -->
-          <div
-            v-if="gathaProject"
-            class="flex flex-col gap-6"
-          >
+        <!-- Client Work: Gatha Jewels -->
+        <div
+          v-if="showClient && gathaProject"
+          class="flex flex-col gap-6"
+        >
             <div class="flex items-center gap-4">
               <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
                 Client Work
@@ -615,7 +616,6 @@ defineOgImageComponent('Saas')
                 </div>
               </div>
             </article>
-          </div>
         </div>
 
         <!-- Tier 3 · Learning & Dev Environments -->
