@@ -40,6 +40,14 @@ watch(() => props.video, (val, oldVal) => {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  if (props.video) {
+    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (!isLocked) {
+      lockBodyScroll()
+      isLocked = true
+    }
+    nextTick(() => closeBtnRef.value?.focus())
+  }
 })
 
 onBeforeUnmount(() => {

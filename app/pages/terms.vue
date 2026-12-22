@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Terms of Service - Rahul Dhole',
+  title: 'Terms of Service',
   description: 'Terms of Service for Rahul Dhole portfolio and blog.',
   robots: 'noindex, follow'
 })
@@ -18,7 +18,7 @@ useSeoMeta({
         </h1>
       </div>
 
-      <div class="rd-glass prose prose-zinc dark:prose-invert max-w-none rounded-[28px] p-6 sm:p-10">
+      <div class="rd-glass max-w-none space-y-4 rounded-[28px] p-6 sm:p-10 [&_a]:text-[var(--rd-text)] [&_a]:underline [&_h3]:mt-6 [&_h3]:first:mt-0 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-[var(--rd-text)] [&_li]:text-sm [&_li]:leading-relaxed [&_li]:text-[var(--rd-text-secondary)] [&_ol]:list-[lower-alpha] [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-[var(--rd-text-secondary)] [&_strong]:font-semibold [&_strong]:text-[var(--rd-text)] [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
         <h3>1. Terms</h3>
         <p>By accessing this website, you are agreeing to be bound by these website Terms and Conditions of Use, applicable laws and regulations and their compliance. If you disagree with any of the stated terms and conditions, you are prohibited from using or accessing this site.</p>
 

@@ -38,7 +38,7 @@ function getFilterGroup(badgeLabel?: string): Exclude<BlogFilter, 'All'> {
   if (label.includes('blooper')) return 'Bloopers'
   if (label.includes('homelab') || label.includes('proxmox') || label.includes('linux')) return 'Homelab'
   if (label.includes('cloud') || label.includes('devops') || label.includes('git') || label.includes('security') || label.includes('network')) return 'Cloud & DevOps'
-  if (label.includes('ai')) return 'AI & Economy'
+  if (/\bai\b|economy/.test(label)) return 'AI & Economy'
   return 'Other'
 }
 

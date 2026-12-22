@@ -12,12 +12,19 @@ const emit = defineEmits<{
   select: [video: VideoEssay]
 }>()
 
+const imgRef = ref<HTMLImageElement | null>(null)
 const thumbnailLoaded = ref(false)
 const thumbnailFailed = ref(false)
 
 const thumbnailUrl = computed(() => {
   if (!props.video.ytId || thumbnailFailed.value) return null
   return `https://i.ytimg.com/vi/${props.video.ytId}/hqdefault.jpg`
+})
+
+onMounted(() => {
+  if (imgRef.value?.complete && imgRef.value.naturalWidth > 0) {
+    thumbnailLoaded.value = true
+  }
 })
 
 watch(() => props.video.ytId, () => {
@@ -52,6 +59,7 @@ function onError() {
 
     <img
       v-if="thumbnailUrl"
+      ref="imgRef"
       :src="thumbnailUrl"
       :alt="video.title"
       loading="lazy"

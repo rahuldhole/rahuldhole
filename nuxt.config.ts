@@ -73,7 +73,24 @@ export default defineNuxtConfig({
       collections: ['lucide', 'simple-icons']
     },
     clientBundle: {
-      scan: true
+      scan: true,
+      icons: [
+        'lucide:cpu',
+        'lucide:brain',
+        'lucide:archive',
+        'lucide:atom',
+        'lucide:calculator',
+        'lucide:columns-3',
+        'lucide:gem',
+        'lucide:globe',
+        'lucide:history',
+        'lucide:percent',
+        'lucide:shield-check',
+        'lucide:square-pen',
+        'lucide:tree-deciduous',
+        'lucide:trending-up',
+        'lucide:volume-2'
+      ]
     }
   },
 

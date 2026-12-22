@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { getVideoById } from '~/data/videos'
 
-const props = withDefaults(defineProps<{
+const props = defineProps<{
   id?: string
   ytId?: string
   igUrl?: string
   title?: string
   hook?: string
   aspect?: '9/16' | '16/9'
-}>(), {
-  aspect: '9/16'
-})
+}>()
 
 const isPlaying = ref(false)
 
@@ -27,7 +25,7 @@ const resolvedGradient = computed(
 const thumbnailUrl = computed(() =>
   resolvedYtId.value ? `https://i.ytimg.com/vi/${resolvedYtId.value}/hqdefault.jpg` : null
 )
-const isPortrait = computed(() => props.aspect === '9/16')
+const isPortrait = computed(() => (props.aspect ?? (preset.value?.isLongForm ? '16/9' : '9/16')) === '9/16')
 </script>
 
 <template>

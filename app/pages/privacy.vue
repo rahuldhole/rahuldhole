@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Privacy Policy - Rahul Dhole',
+  title: 'Privacy Policy',
   description: 'Privacy Policy and Data Collection practices for Rahul Dhole portfolio and blog.',
   robots: 'noindex, follow'
 })
@@ -18,7 +18,7 @@ useSeoMeta({
         </h1>
       </div>
 
-      <div class="rd-glass prose prose-zinc dark:prose-invert max-w-none rounded-[28px] p-6 sm:p-10">
+      <div class="rd-glass max-w-none space-y-4 rounded-[28px] p-6 sm:p-10 [&_a]:text-[var(--rd-text)] [&_a]:underline [&_h3]:mt-6 [&_h3]:first:mt-0 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-[var(--rd-text)] [&_li]:text-sm [&_li]:leading-relaxed [&_li]:text-[var(--rd-text-secondary)] [&_ol]:list-[lower-alpha] [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-[var(--rd-text-secondary)] [&_strong]:font-semibold [&_strong]:text-[var(--rd-text)] [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
         <h3>1. Introduction</h3>
         <p>
           Welcome to Rahul Dhole's portfolio and blog. We respect your privacy and are committed to protecting your

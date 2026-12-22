@@ -313,7 +313,7 @@ function openVideoById(id: string) {
             </div>
             <div class="min-w-0 flex-1">
               <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">Beyond the Keyboard</div>
-              <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">Dance @rahul_pulse_ · Paris</div>
+              <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">About · Systems &amp; Paris</div>
             </div>
             <UIcon
               name="i-lucide-chevron-right"
@@ -346,7 +346,7 @@ function openVideoById(id: string) {
             to="/projects"
             class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
           >
-            View all {{ projects?.length || 14 }} projects
+            View all {{ (projects?.length || 16) + RD_PROJECTS.length }} projects
             <UIcon
               name="i-lucide-arrow-right"
               class="size-3.5"

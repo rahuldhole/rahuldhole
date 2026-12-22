@@ -30,7 +30,11 @@ const faToLucideOverrides: Record<string, string> = {
   'robot': 'bot',
   'table-columns': 'columns-3',
   'volume-high': 'volume-2',
-  'chart-line': 'trending-up'
+  'chart-line': 'trending-up',
+  'clock-rotate-left': 'history',
+  'earth-americas': 'globe',
+  'file-shield': 'shield-check',
+  'pen-to-square': 'square-pen'
 }
 
 function getLucideIcon(faClass?: string) {

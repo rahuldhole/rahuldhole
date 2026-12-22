@@ -14,16 +14,28 @@ useSeoMeta({
 
 defineOgImageComponent('Saas')
 
-const initialCat = VIDEO_CATEGORIES.includes(route.query.cat as VideoCategory)
-  ? (route.query.cat as VideoCategory)
-  : 'All'
+const selectedCat = ref<VideoCategory>('All')
+const activeVideo = ref<VideoEssay | null>(null)
 
-const selectedCat = ref<VideoCategory>(initialCat)
-const activeVideo = ref<VideoEssay | null>(
-  VIDEO_ESSAYS.find(v => v.id === route.query.v) || null
-)
+function syncFromQuery() {
+  const catParam = route.query.cat as VideoCategory
+  selectedCat.value = VIDEO_CATEGORIES.includes(catParam) ? catParam : 'All'
+
+  const videoParam = typeof route.query.v === 'string' ? route.query.v : null
+  activeVideo.value = videoParam ? (VIDEO_ESSAYS.find(v => v.id === videoParam) || null) : null
+}
+
+onMounted(() => {
+  syncFromQuery()
+})
+
+watch(() => route.query, () => {
+  syncFromQuery()
+})
 
 watch(selectedCat, (cat) => {
+  const currentCat = typeof route.query.cat === 'string' ? route.query.cat : 'All'
+  if (cat === currentCat) return
   const query = { ...route.query }
   if (cat === 'All') delete query.cat
   else query.cat = cat
@@ -31,6 +43,9 @@ watch(selectedCat, (cat) => {
 })
 
 watch(activeVideo, (video) => {
+  const currentV = typeof route.query.v === 'string' ? route.query.v : null
+  const nextV = video ? video.id : null
+  if (nextV === currentV) return
   const query = { ...route.query }
   if (video) query.v = video.id
   else delete query.v

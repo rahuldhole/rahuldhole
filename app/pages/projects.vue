@@ -34,13 +34,24 @@ const { data: projects } = await useAsyncData('projects', () => {
 const PROJECT_FILTERS = ['All', 'Flagships', 'R&D', 'Client', 'Dev Tools', 'Micro Apps'] as const
 type ProjectFilter = typeof PROJECT_FILTERS[number]
 
-const initialFilter = PROJECT_FILTERS.includes(route.query.filter as ProjectFilter)
-  ? (route.query.filter as ProjectFilter)
-  : 'All'
+const selectedFilter = ref<ProjectFilter>('All')
 
-const selectedFilter = ref<ProjectFilter>(initialFilter)
+function syncFilterFromQuery() {
+  const filterParam = route.query.filter as ProjectFilter
+  selectedFilter.value = PROJECT_FILTERS.includes(filterParam) ? filterParam : 'All'
+}
+
+onMounted(() => {
+  syncFilterFromQuery()
+})
+
+watch(() => route.query.filter, () => {
+  syncFilterFromQuery()
+})
 
 watch(selectedFilter, (filter) => {
+  const currentFilter = typeof route.query.filter === 'string' ? route.query.filter : 'All'
+  if (filter === currentFilter) return
   const query = { ...route.query }
   if (filter === 'All') delete query.filter
   else query.filter = filter
@@ -254,7 +265,7 @@ defineOgImageComponent('Saas')
                   v-if="neoncvProject.image"
                   :src="neoncvProject.image"
                   :alt="`${neoncvProject.title} logo`"
-                  class="h-10 w-auto max-w-[140px] object-contain"
+                  class="h-10 w-auto max-w-[140px] rounded-xl border border-white/10 bg-zinc-950/90 object-contain px-2.5 py-1.5"
                 >
                 <h3 class="text-2xl font-bold tracking-tight text-[var(--rd-text)] sm:text-4xl">
                   {{ neoncvProject.title }}
@@ -465,157 +476,157 @@ defineOgImageComponent('Saas')
           v-if="showRd"
           class="flex flex-col gap-6"
         >
-            <div class="flex items-center gap-4">
-              <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
-                Systems &amp; Language R&amp;D
-              </h2>
-              <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
-            </div>
+          <div class="flex items-center gap-4">
+            <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
+              Systems &amp; Language R&amp;D
+            </h2>
+            <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
+          </div>
 
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <a
-                v-for="item in RD_PROJECTS"
-                :key="item.id"
-                :href="item.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="rd-glass group flex items-start gap-4 rounded-[22px] p-5 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-6"
-              >
-                <div class="grid size-12 shrink-0 place-items-center rounded-[14px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <a
+              v-for="item in RD_PROJECTS"
+              :key="item.id"
+              :href="item.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rd-glass group flex items-start gap-4 rounded-[22px] p-5 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-6"
+            >
+              <div class="grid size-12 shrink-0 place-items-center rounded-[14px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]">
+                <UIcon
+                  :name="item.icon"
+                  class="size-5"
+                />
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="mb-1.5 flex items-center justify-between gap-2">
+                  <h3 class="truncate text-base font-bold tracking-tight text-[var(--rd-text)] sm:text-lg">
+                    {{ item.title }}
+                  </h3>
+                  <span class="shrink-0 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--rd-text-secondary)] uppercase">
+                    {{ item.badge }}
+                  </span>
+                </div>
+                <p class="mb-3 text-[13.5px] leading-relaxed text-[var(--rd-text-secondary)]">
+                  {{ item.description }}
+                </p>
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--rd-text-tertiary)]">
+                  <span class="truncate">{{ item.tags.join(' · ') }}</span>
                   <UIcon
-                    :name="item.icon"
-                    class="size-5"
+                    name="i-lucide-arrow-up-right"
+                    class="size-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--rd-text)]"
                   />
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="mb-1.5 flex items-center justify-between gap-2">
-                    <h3 class="truncate text-base font-bold tracking-tight text-[var(--rd-text)] sm:text-lg">
-                      {{ item.title }}
-                    </h3>
-                    <span class="shrink-0 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--rd-text-secondary)] uppercase">
-                      {{ item.badge }}
-                    </span>
-                  </div>
-                  <p class="mb-3 text-[13.5px] leading-relaxed text-[var(--rd-text-secondary)]">
-                    {{ item.description }}
-                  </p>
-                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--rd-text-tertiary)]">
-                    <span class="truncate">{{ item.tags.join(' · ') }}</span>
-                    <UIcon
-                      name="i-lucide-arrow-up-right"
-                      class="size-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--rd-text)]"
-                    />
-                  </div>
-                </div>
-              </a>
-            </div>
+              </div>
+            </a>
           </div>
+        </div>
 
         <!-- Client Work: Gatha Jewels -->
         <div
           v-if="showClient && gathaProject"
           class="flex flex-col gap-6"
         >
-            <div class="flex items-center gap-4">
-              <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
-                Client Work
-              </h2>
-              <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
+          <div class="flex items-center gap-4">
+            <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
+              Client Work
+            </h2>
+            <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
+          </div>
+
+          <article class="rd-glass group grid grid-cols-1 gap-6 overflow-hidden rounded-[28px] p-6 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-stretch lg:gap-8">
+            <div class="flex flex-col justify-center">
+              <div class="mb-4 flex items-center gap-3.5">
+                <img
+                  v-if="gathaProject.image"
+                  :src="gathaProject.image"
+                  :alt="`${gathaProject.title} logo`"
+                  class="h-10 w-auto max-w-[140px] rounded-xl border border-white/10 bg-zinc-950/90 object-contain px-2.5 py-1.5"
+                >
+                <h3 class="text-2xl font-bold tracking-tight text-[var(--rd-text)] sm:text-4xl">
+                  {{ gathaProject.title }}
+                </h3>
+              </div>
+
+              <p class="mb-5 text-[15px] leading-relaxed text-[var(--rd-text-secondary)]">
+                {{ gathaProject.study?.description || gathaProject.description }}
+              </p>
+
+              <div class="mb-6 flex flex-wrap gap-2">
+                <span
+                  v-for="tag in gathaProject.tags?.filter(Boolean).slice(0, 4)"
+                  :key="tag"
+                  class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-3 py-1 text-xs font-medium text-[var(--rd-text-secondary)]"
+                >
+                  {{ tag }}
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  :href="gathaProject.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
+                >
+                  Visit Product
+                  <UIcon
+                    name="i-lucide-arrow-up-right"
+                    class="size-4"
+                  />
+                </a>
+
+                <button
+                  v-if="gathaProject.study"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
+                  @click="activeStudy = gathaProject.study"
+                >
+                  Case Study
+                  <UIcon
+                    name="i-lucide-arrow-right"
+                    class="size-4"
+                  />
+                </button>
+              </div>
             </div>
 
-            <article class="rd-glass group grid grid-cols-1 gap-6 overflow-hidden rounded-[28px] p-6 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-stretch lg:gap-8">
-              <div class="flex flex-col justify-center">
-                <div class="mb-4 flex items-center gap-3.5">
-                  <img
-                    v-if="gathaProject.image"
-                    :src="gathaProject.image"
-                    :alt="`${gathaProject.title} logo`"
-                    class="h-10 w-auto max-w-[140px] object-contain"
-                  >
-                  <h3 class="text-2xl font-bold tracking-tight text-[var(--rd-text)] sm:text-4xl">
-                    {{ gathaProject.title }}
-                  </h3>
-                </div>
-
-                <p class="mb-5 text-[15px] leading-relaxed text-[var(--rd-text-secondary)]">
-                  {{ gathaProject.study?.description || gathaProject.description }}
-                </p>
-
-                <div class="mb-6 flex flex-wrap gap-2">
-                  <span
-                    v-for="tag in gathaProject.tags?.filter(Boolean).slice(0, 4)"
-                    :key="tag"
-                    class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-3 py-1 text-xs font-medium text-[var(--rd-text-secondary)]"
-                  >
-                    {{ tag }}
-                  </span>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3">
-                  <a
-                    :href="gathaProject.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
-                  >
-                    Visit Product
-                    <UIcon
-                      name="i-lucide-arrow-up-right"
-                      class="size-4"
-                    />
-                  </a>
-
-                  <button
-                    v-if="gathaProject.study"
-                    type="button"
-                    class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
-                    @click="activeStudy = gathaProject.study"
-                  >
-                    Case Study
-                    <UIcon
-                      name="i-lucide-arrow-right"
-                      class="size-4"
-                    />
-                  </button>
-                </div>
+            <div
+              class="relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-white/15 p-5 text-white shadow-lg"
+              :style="gathaProject.study?.bannerStyle || 'background: linear-gradient(135deg, #1c1917 0%, #422006 100%)'"
+            >
+              <div class="mb-5 flex items-center justify-between gap-3">
+                <img
+                  v-if="gathaProject.study?.logo || gathaProject.image"
+                  :src="gathaProject.study?.logo || gathaProject.image"
+                  :alt="`${gathaProject.title} emblem`"
+                  class="h-7 w-auto max-w-[120px] object-contain"
+                >
+                <span class="rounded-full border border-white/25 bg-black/30 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider uppercase backdrop-blur-md">
+                  Client
+                </span>
               </div>
 
-              <div
-                class="relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-white/15 p-5 text-white shadow-lg"
-                :style="gathaProject.study?.bannerStyle || 'background: linear-gradient(135deg, #1c1917 0%, #422006 100%)'"
-              >
-                <div class="mb-5 flex items-center justify-between gap-3">
-                  <img
-                    v-if="gathaProject.study?.logo || gathaProject.image"
-                    :src="gathaProject.study?.logo || gathaProject.image"
-                    :alt="`${gathaProject.title} emblem`"
-                    class="h-7 w-auto max-w-[120px] object-contain"
-                  >
-                  <span class="rounded-full border border-white/25 bg-black/30 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider uppercase backdrop-blur-md">
-                    Client
-                  </span>
+              <div>
+                <div class="mb-3 text-lg leading-snug font-bold tracking-tight">
+                  {{ gathaProject.study?.subtitle || gathaProject.title }}
                 </div>
-
-                <div>
-                  <div class="mb-3 text-lg leading-snug font-bold tracking-tight">
-                    {{ gathaProject.study?.subtitle || gathaProject.title }}
-                  </div>
-                  <ul
-                    v-if="gathaProject.study?.highlights?.length"
-                    class="space-y-2 text-[12px] leading-relaxed text-white/85"
+                <ul
+                  v-if="gathaProject.study?.highlights?.length"
+                  class="space-y-2 text-[12px] leading-relaxed text-white/85"
+                >
+                  <li
+                    v-for="item in gathaProject.study.highlights.slice(0, 3)"
+                    :key="item"
+                    class="flex items-start gap-2"
                   >
-                    <li
-                      v-for="item in gathaProject.study.highlights.slice(0, 3)"
-                      :key="item"
-                      class="flex items-start gap-2"
-                    >
-                      <span class="mt-0.5 font-mono text-white/60">→</span>
-                      <span>{{ item }}</span>
-                    </li>
-                  </ul>
-                </div>
+                    <span class="mt-0.5 font-mono text-white/60">→</span>
+                    <span>{{ item }}</span>
+                  </li>
+                </ul>
               </div>
-            </article>
+            </div>
+          </article>
         </div>
 
         <!-- Tier 3 · Learning & Dev Environments -->
@@ -801,31 +812,32 @@ defineOgImageComponent('Saas')
                     </span>
                   </div>
 
-                  <button
-                    v-if="getCompanionVideoForProject(project.title)"
-                    type="button"
-                    class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
-                    @click="activeVideo = getCompanionVideoForProject(project.title)"
-                  >
-                    <UIcon
-                      name="i-lucide-play"
-                      class="size-3 fill-current"
-                    />
-                    Watch Reel
-                  </button>
-                  <a
-                    v-else
-                    :href="project.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-xs font-medium text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
-                  >
-                    Visit
-                    <UIcon
-                      name="i-lucide-arrow-up-right"
-                      class="size-3.5"
-                    />
-                  </a>
+                  <div class="flex shrink-0 items-center gap-2">
+                    <button
+                      v-if="getCompanionVideoForProject(project.title)"
+                      type="button"
+                      class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
+                      @click="activeVideo = getCompanionVideoForProject(project.title)"
+                    >
+                      <UIcon
+                        name="i-lucide-play"
+                        class="size-3 fill-current"
+                      />
+                      {{ getCompanionVideoForProject(project.title)?.isLongForm ? 'Watch Video' : 'Watch Reel' }}
+                    </button>
+                    <a
+                      :href="project.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 text-xs font-medium text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
+                    >
+                      Visit
+                      <UIcon
+                        name="i-lucide-arrow-up-right"
+                        class="size-3.5"
+                      />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

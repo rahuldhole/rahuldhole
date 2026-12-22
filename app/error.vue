@@ -79,12 +79,13 @@ const handleError = () => clearError({ redirect: '/' })
           >
             Back to Home
           </button>
-          <NuxtLink
-            to="/projects"
+          <button
+            type="button"
             class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
+            @click="clearError({ redirect: '/projects' })"
           >
             Browse Projects
-          </NuxtLink>
+          </button>
         </div>
       </div>
     </main>
