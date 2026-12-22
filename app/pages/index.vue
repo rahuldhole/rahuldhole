@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RD_PROJECTS } from '~/data/projects'
 import {
   FLAGSHIP_STUDIES,
   VIDEO_CATEGORIES,
@@ -51,21 +52,57 @@ function scrollShelf(delta: number) {
   shelfRef.value?.scrollBy({ left: delta, behavior: 'smooth' })
 }
 
-function isSpotlightTool(title: string) {
-  const lower = title.toLowerCase()
-  return lower.includes('karya sutra') || lower.includes('html playground')
+interface HomeShowcaseCard {
+  key: string
+  title: string
+  description: string
+  url: string
+  badge: string
+  image?: string
+  icon: string
+  meta: string
+  video: VideoEssay | null
 }
 
-const toolProjects = computed(() => {
-  const list = (projects.value || [])
-    .filter(p => !p.title.toLowerCase().includes('neoncv') && !p.title.toLowerCase().includes('gatha'))
-  return [...list]
-    .sort((a, b) => {
-      const aPri = a.title.toLowerCase().includes('karya sutra') ? 0 : (a.title.toLowerCase().includes('html playground') ? 1 : 2)
-      const bPri = b.title.toLowerCase().includes('karya sutra') ? 0 : (b.title.toLowerCase().includes('html playground') ? 1 : 2)
-      return aPri - bPri
-    })
-    .slice(0, 6)
+const homeShowcaseCards = computed<HomeShowcaseCard[]>(() => {
+  const list = projects.value || []
+  const byTitle = (needle: string) => list.find(p => p.title.toLowerCase().includes(needle))
+
+  const pickProjectCard = (needle: string, badge: string, icon: string): HomeShowcaseCard | null => {
+    const p = byTitle(needle)
+    if (!p) return null
+    const video = getCompanionVideoForProject(p.title)
+    return {
+      key: p.title,
+      title: p.title,
+      description: p.description,
+      url: p.url,
+      badge: video ? `${badge} · Reel` : badge,
+      image: p.image,
+      icon,
+      meta: p.tags?.filter(Boolean).slice(0, 2).join(' · ') || '',
+      video
+    }
+  }
+
+  const rdCards: HomeShowcaseCard[] = RD_PROJECTS.map(r => ({
+    key: r.id,
+    title: r.title,
+    description: r.description,
+    url: r.url,
+    badge: r.badge,
+    icon: r.icon,
+    meta: r.tags.slice(0, 2).join(' · '),
+    video: null
+  }))
+
+  return [
+    pickProjectCard('github streak', 'Flagship', 'i-lucide-flame'),
+    pickProjectCard('karya sutra', 'Flagship', 'i-lucide-compass'),
+    pickProjectCard('html playground', 'Flagship', 'i-lucide-code-2'),
+    ...rdCards,
+    pickProjectCard('openbox/xrdp', 'Dev Infra', 'i-lucide-monitor')
+  ].filter((item): item is HomeShowcaseCard => Boolean(item))
 })
 
 const WRITING_TRACKS = ['Featured', 'Postmortems', 'Homelab', 'Cloud & DevOps', 'AI & Economy', 'Bloopers'] as const
@@ -94,17 +131,6 @@ const filteredPosts = computed(() => {
 function openVideoById(id: string) {
   const found = VIDEO_ESSAYS.find(v => v.id === id)
   if (found) activeVideo.value = found
-}
-
-function getToolIcon(title: string) {
-  const t = title.toLowerCase()
-  if (t.includes('streak')) return 'i-lucide-flame'
-  if (t.includes('openapi')) return 'i-lucide-braces'
-  if (t.includes('html')) return 'i-lucide-code-2'
-  if (t.includes('karya')) return 'i-lucide-compass'
-  if (t.includes('http') || t.includes('file')) return 'i-lucide-folder-sync'
-  if (t.includes('xenv')) return 'i-lucide-terminal'
-  return 'i-lucide-box'
 }
 </script>
 
@@ -472,41 +498,25 @@ function getToolIcon(title: string) {
           </button>
         </div>
 
-        <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="mb-3.5 flex items-center justify-between gap-2">
           <span class="font-mono text-[11px] font-semibold tracking-[0.08em] text-[var(--rd-text-tertiary)] uppercase">
-            Open-Source &amp; Developer Tools
+            Flagships, R&amp;D &amp; Dev Infra
           </span>
-          <a
-            href="https://github.com/users/rahuldhole/projects/20"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
-          >
-            <UIcon
-              name="i-simple-icons-github"
-              class="size-3"
-            />
-            OSS Roadmap
-            <UIcon
-              name="i-lucide-arrow-up-right"
-              class="size-3 text-[var(--rd-text-tertiary)]"
-            />
-          </a>
         </div>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div
-            v-for="tool in toolProjects"
-            :key="tool.title"
+            v-for="item in homeShowcaseCards"
+            :key="item.key"
             class="rd-glass flex flex-col gap-2.5 rounded-[20px] p-4.5 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
           >
             <div class="flex items-center justify-between gap-2">
               <div
-                v-if="tool.image"
+                v-if="item.image"
                 class="grid size-8 place-items-center overflow-hidden rounded-[10px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] p-1"
               >
                 <img
-                  :src="tool.image"
-                  :alt="`${tool.title} icon`"
+                  :src="item.image"
+                  :alt="`${item.title} icon`"
                   class="size-full object-contain"
                 >
               </div>
@@ -515,32 +525,28 @@ function getToolIcon(title: string) {
                 class="grid size-8 place-items-center rounded-[10px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]"
               >
                 <UIcon
-                  :name="getToolIcon(tool.title)"
+                  :name="item.icon"
                   class="size-4"
                 />
               </div>
               <span
                 class="rounded-full border px-2 py-0.5 font-mono text-[10px]"
-                :class="isSpotlightTool(tool.title)
+                :class="item.badge.startsWith('Flagship')
                   ? 'border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] font-semibold text-[var(--rd-text)]'
                   : 'border-[var(--rd-glass-border)] text-[var(--rd-text-tertiary)]'"
               >
-                {{ getCompanionVideoForProject(tool.title)
-                  ? 'Featured · Reel'
-                  : (isSpotlightTool(tool.title)
-                    ? 'Featured'
-                    : (tool.category === 'Actively Maintained' ? 'Active' : 'Tool')) }}
+                {{ item.badge }}
               </span>
             </div>
             <h4 class="text-[15px] font-semibold tracking-tight text-[var(--rd-text)]">
-              {{ tool.title }}
+              {{ item.title }}
             </h4>
             <p class="line-clamp-2 flex-1 text-[13px] leading-relaxed text-[var(--rd-text-secondary)]">
-              {{ tool.description }}
+              {{ item.description }}
             </p>
             <div class="flex items-center justify-between gap-2 border-t border-[var(--rd-glass-border)] pt-2.5 text-xs font-medium">
               <a
-                :href="tool.url"
+                :href="item.url"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1 text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
@@ -551,10 +557,10 @@ function getToolIcon(title: string) {
                 />
               </a>
               <button
-                v-if="getCompanionVideoForProject(tool.title)"
+                v-if="item.video"
                 type="button"
                 class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
-                @click="activeVideo = getCompanionVideoForProject(tool.title)"
+                @click="activeVideo = item.video"
               >
                 <UIcon
                   name="i-lucide-play"
@@ -566,7 +572,7 @@ function getToolIcon(title: string) {
                 v-else
                 class="font-mono text-[10.5px] text-[var(--rd-text-tertiary)]"
               >
-                {{ tool.tags?.filter(Boolean).slice(0, 2).join(' · ') }}
+                {{ item.meta }}
               </span>
             </div>
           </div>

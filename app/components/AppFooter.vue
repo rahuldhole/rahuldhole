@@ -83,6 +83,14 @@ const socials = [
                 class="hover:text-[var(--rd-text)]"
               >About</NuxtLink>
             </li>
+            <li>
+              <a
+                href="https://github.com/users/rahuldhole/projects/20"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >OSS Roadmap</a>
+            </li>
           </ul>
         </div>
         <div>
