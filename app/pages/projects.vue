@@ -6,6 +6,9 @@ import {
   type VideoEssay
 } from '~/data/videos'
 
+const route = useRoute()
+const router = useRouter()
+
 const { data: page } = await useAsyncData('projects-page', () => {
   return queryCollection('projectsPage').path('/projects').first()
 })
@@ -21,26 +24,82 @@ const { data: projects } = await useAsyncData('projects', () => {
   return queryCollection('projects').all()
 })
 
-const categories = [
-  'Commercial Products',
-  'Client Projects',
-  'Actively Maintained',
-  'Maintenance Mode',
-  'Archived'
-]
+const PROJECT_FILTERS = ['All', 'Flagships', 'Active Tools', 'Micro Apps', 'More Builds'] as const
+type ProjectFilter = typeof PROJECT_FILTERS[number]
 
-const groupedProjects = computed(() => {
-  const currentProjects = projects.value
-  if (!currentProjects) return []
+function isSpotlightProject(title: string) {
+  const lower = title.toLowerCase()
+  return lower.includes('karya sutra') || lower.includes('html playground')
+}
 
-  return categories.map((cat) => {
-    return {
-      name: cat,
-      items: currentProjects
-        .filter(p => p.category === cat)
-        .sort((a, b) => (a.rank || 99) - (b.rank || 99))
-    }
-  }).filter(c => c.items.length > 0)
+const initialFilter = PROJECT_FILTERS.includes(route.query.filter as ProjectFilter)
+  ? (route.query.filter as ProjectFilter)
+  : 'All'
+
+const selectedFilter = ref<ProjectFilter>(initialFilter)
+
+watch(selectedFilter, (filter) => {
+  const query = { ...route.query }
+  if (filter === 'All') delete query.filter
+  else query.filter = filter
+  router.replace({ query })
+})
+
+const sortedProjects = computed(() => {
+  return [...(projects.value || [])].sort((a, b) => (a.rank || 99) - (b.rank || 99))
+})
+
+const flagshipGroups = computed(() => {
+  const categories = ['Commercial Products', 'Client Projects']
+  return categories.map(cat => ({
+    name: cat,
+    items: sortedProjects.value.filter(p => p.category === cat)
+  })).filter(g => g.items.length > 0)
+})
+
+const spotlightProjects = computed(() => {
+  return sortedProjects.value
+    .filter(p => isSpotlightProject(p.title))
+    .sort((a, b) => {
+      const aKarya = a.title.toLowerCase().includes('karya sutra') ? 0 : 1
+      const bKarya = b.title.toLowerCase().includes('karya sutra') ? 0 : 1
+      return aKarya - bKarya
+    })
+})
+
+const activeTools = computed(() => {
+  return sortedProjects.value.filter(p => p.category === 'Actively Maintained' && !isSpotlightProject(p.title))
+})
+
+const moreBuildsProjects = computed(() => {
+  return sortedProjects.value.filter(
+    p => (p.category === 'Maintenance Mode' || p.category === 'Archived') && !isSpotlightProject(p.title)
+  )
+})
+
+const showFlagships = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Flagships')
+const showSpotlight = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Flagships')
+const showActiveTools = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Active Tools')
+const showMicroApps = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'Micro Apps')
+const showMoreBuilds = computed(() => selectedFilter.value === 'All' || selectedFilter.value === 'More Builds')
+
+const visibleCountLabel = computed(() => {
+  if (selectedFilter.value === 'Flagships') {
+    const count = flagshipGroups.value.reduce((acc, g) => acc + g.items.length, 0) + spotlightProjects.value.length
+    return `${count} featured builds`
+  }
+  if (selectedFilter.value === 'Active Tools') {
+    const count = activeTools.value.length
+    return `${count} active ${count === 1 ? 'tool' : 'tools'}`
+  }
+  if (selectedFilter.value === 'Micro Apps') {
+    return 'Live from gist.rahuldhole.com'
+  }
+  if (selectedFilter.value === 'More Builds') {
+    const count = moreBuildsProjects.value.length
+    return `${count} stable & classic builds`
+  }
+  return `${sortedProjects.value.length} projects + micro apps`
 })
 
 const activeStudy = ref<FlagshipCaseStudy | null>(null)
@@ -53,12 +112,14 @@ useSeoMeta({
   ogDescription: page.value?.seo?.description || page.value?.description,
   keywords: page.value?.seo?.keywords as string | undefined
 })
+
+defineOgImageComponent('Saas')
 </script>
 
 <template>
   <section v-if="page" class="py-16 sm:py-20">
     <div class="rd-container">
-      <div class="mb-14 max-w-3xl">
+      <div class="mb-10 max-w-3xl">
         <div class="mb-3 font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase">
           Selected Work · Portfolio
         </div>
@@ -87,23 +148,47 @@ useSeoMeta({
         </div>
       </div>
 
-      <div v-if="projects" class="flex flex-col gap-16 sm:gap-20">
-        <div v-for="category in groupedProjects" :key="category.name" class="flex flex-col gap-6">
-          <div class="flex items-center gap-4">
-            <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase">
-              {{ category.name }}
-            </h2>
-            <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
-          </div>
-
-          <div v-if="category.name === 'Commercial Products' || category.name === 'Client Projects'" class="grid grid-cols-1 gap-5">
-            <div
-              v-for="project in category.items"
-              :key="project.title"
-              class="rd-glass group relative overflow-hidden rounded-[28px] p-6 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-9"
+      <!-- Segmented Filter Bar -->
+      <div class="mb-12 flex flex-wrap items-center justify-between gap-4">
+        <div class="rd-scrollbar-none max-w-full overflow-x-auto">
+          <div class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-seg-bg)] p-1 whitespace-nowrap">
+            <button
+              v-for="filter in PROJECT_FILTERS"
+              :key="filter"
+              type="button"
+              class="rounded-full px-3.5 py-1.5 text-xs font-medium transition"
+              :class="selectedFilter === filter
+                ? 'bg-[var(--rd-seg-active)] font-semibold text-[var(--rd-text)] shadow-sm'
+                : 'text-[var(--rd-text-secondary)] hover:text-[var(--rd-text)]'"
+              @click="selectedFilter = filter"
             >
-              <div class="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                <div class="max-w-2xl flex-1">
+              {{ filter }}
+            </button>
+          </div>
+        </div>
+        <span class="font-mono text-xs text-[var(--rd-text-tertiary)]">
+          {{ visibleCountLabel }}
+        </span>
+      </div>
+
+      <div v-if="projects" class="flex flex-col gap-16 sm:gap-20">
+        <!-- Flagships: Commercial Products & Client Projects -->
+        <template v-if="showFlagships && flagshipGroups.length > 0">
+          <div v-for="group in flagshipGroups" :key="group.name" class="flex flex-col gap-6">
+            <div class="flex items-center gap-4">
+              <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
+                {{ group.name }}
+              </h2>
+              <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-5">
+              <article
+                v-for="project in group.items"
+                :key="project.title"
+                class="rd-glass group grid grid-cols-1 gap-6 overflow-hidden rounded-[28px] p-6 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-stretch lg:gap-8"
+              >
+                <div class="flex flex-col justify-center">
                   <div class="mb-4 flex items-center gap-3.5">
                     <img
                       v-if="project.image"
@@ -163,13 +248,155 @@ useSeoMeta({
                     </a>
                   </div>
                 </div>
-              </div>
+
+                <!-- Right-hand Showcase Panel -->
+                <div
+                  class="relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-white/15 p-5 text-white shadow-lg"
+                  :style="getFlagshipStudyByTitle(project.title)?.bannerStyle || 'background: linear-gradient(135deg, #111827 0%, #1f2937 100%)'"
+                >
+                  <div class="mb-5 flex items-center justify-between gap-3">
+                    <img
+                      v-if="getFlagshipStudyByTitle(project.title)?.logo || project.image"
+                      :src="getFlagshipStudyByTitle(project.title)?.logo || project.image"
+                      :alt="`${project.title} emblem`"
+                      class="h-7 w-auto max-w-[120px] object-contain"
+                    >
+                    <span class="rounded-full border border-white/25 bg-black/30 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider uppercase backdrop-blur-md">
+                      {{ group.name === 'Commercial Products' ? 'Founder' : 'Client' }}
+                    </span>
+                  </div>
+
+                  <div>
+                    <div class="mb-3 text-lg leading-snug font-bold tracking-tight">
+                      {{ getFlagshipStudyByTitle(project.title)?.subtitle || project.title }}
+                    </div>
+                    <ul
+                      v-if="getFlagshipStudyByTitle(project.title)?.highlights?.length"
+                      class="space-y-2 text-[12px] leading-relaxed text-white/85"
+                    >
+                      <li
+                        v-for="item in getFlagshipStudyByTitle(project.title)?.highlights.slice(0, 3)"
+                        :key="item"
+                        class="flex items-start gap-2"
+                      >
+                        <span class="mt-0.5 font-mono text-white/60">→</span>
+                        <span>{{ item }}</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
+        </template>
 
-          <div v-else class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Spotlight Builds: Promoted Second to Flagships -->
+        <div v-if="showSpotlight && spotlightProjects.length > 0" class="flex flex-col gap-6">
+          <div class="flex items-center gap-4">
+            <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
+              Featured Builds
+            </h2>
+            <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <article
+              v-for="project in spotlightProjects"
+              :key="project.title"
+              class="rd-glass group flex flex-col overflow-hidden rounded-[24px] p-5 transition hover:-translate-y-1 hover:border-[var(--rd-glass-border-strong)] sm:p-6"
+            >
+              <a
+                v-if="project.imageComponent || project.image"
+                :href="project.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative mb-5 block aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)]"
+              >
+                <ProjectImageComponent
+                  v-if="project.imageComponent"
+                  :image-component="project.imageComponent"
+                  :fallback-title="project.title"
+                  :fallback-description="project.description"
+                  class="absolute inset-0 size-full transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  v-else-if="project.image"
+                  class="flex size-full flex-col items-center justify-center gap-3 p-6 text-white transition-transform duration-500 group-hover:scale-105"
+                  style="background: linear-gradient(145deg, #052e16 0%, #065f46 55%, #10b981 100%)"
+                >
+                  <img
+                    :src="project.image"
+                    :alt="`${project.title} icon`"
+                    class="size-14 rounded-2xl border border-white/20 bg-white/10 p-2 object-contain shadow-lg backdrop-blur-md"
+                  >
+                  <span class="font-mono text-xs font-semibold tracking-wide text-white/85">
+                    karyasutra.rahuldhole.com
+                  </span>
+                </div>
+              </a>
+
+              <div class="flex flex-1 flex-col">
+                <div class="mb-2 flex items-center justify-between gap-2">
+                  <h3 class="text-xl font-bold tracking-tight text-[var(--rd-text)] sm:text-2xl">
+                    {{ project.title }}
+                  </h3>
+                  <span class="shrink-0 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[var(--rd-text-secondary)] uppercase">
+                    Featured
+                  </span>
+                </div>
+
+                <p class="mb-5 flex-1 text-sm leading-relaxed text-[var(--rd-text-secondary)]">
+                  {{ project.description }}
+                </p>
+
+                <div class="mb-5 flex flex-wrap gap-1.5">
+                  <span
+                    v-for="tag in project.tags?.filter(Boolean).slice(0, 3)"
+                    :key="tag"
+                    class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--rd-text-secondary)]"
+                  >
+                    {{ tag }}
+                  </span>
+                </div>
+
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rd-glass-border)] pt-4">
+                  <a
+                    :href="project.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-[var(--rd-accent)] px-4 py-2 text-xs font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
+                  >
+                    Open App
+                    <UIcon name="i-lucide-arrow-up-right" class="size-3.5" />
+                  </a>
+
+                  <button
+                    v-if="getCompanionVideoForProject(project.title)"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-3.5 py-2 text-xs font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
+                    @click="activeVideo = getCompanionVideoForProject(project.title)"
+                  >
+                    <UIcon name="i-lucide-play" class="size-3.5 fill-current" />
+                    Watch Reel
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Actively Maintained Tools -->
+        <div v-if="showActiveTools && activeTools.length > 0" class="flex flex-col gap-6">
+          <div class="flex items-center gap-4">
+            <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
+              Actively Maintained
+            </h2>
+            <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             <div
-              v-for="project in category.items"
+              v-for="project in activeTools"
               :key="project.title"
               class="rd-glass group flex flex-col overflow-hidden rounded-[22px] p-4 transition hover:-translate-y-1 hover:border-[var(--rd-glass-border-strong)]"
             >
@@ -247,8 +474,65 @@ useSeoMeta({
           </div>
         </div>
 
-        <div class="mt-4">
+        <!-- Gist Micro Apps ("Software Reels") -->
+        <div v-if="showMicroApps">
           <Gist />
+        </div>
+
+        <!-- More Builds & Utilities (Compact Quieter Index) -->
+        <div v-if="showMoreBuilds && moreBuildsProjects.length > 0" class="flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
+              More Builds &amp; Utilities
+            </h2>
+            <div class="h-px flex-1 bg-[var(--rd-glass-border)]" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <a
+              v-for="project in moreBuildsProjects"
+              :key="project.title"
+              :href="project.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rd-glass group flex items-start gap-4 rounded-[20px] p-4 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-5"
+            >
+              <div
+                v-if="project.image"
+                class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-[12px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] p-1.5"
+              >
+                <img
+                  :src="project.image"
+                  :alt="`${project.title} logo`"
+                  class="size-full object-contain"
+                >
+              </div>
+              <div
+                v-else
+                class="grid size-11 shrink-0 place-items-center rounded-[12px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text-tertiary)]"
+              >
+                <UIcon name="i-lucide-box" class="size-4.5" />
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="mb-1 flex items-center justify-between gap-2">
+                  <h3 class="truncate text-[15px] font-semibold tracking-tight text-[var(--rd-text)]">
+                    {{ project.title }}
+                  </h3>
+                  <span class="shrink-0 rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2 py-0.5 font-mono text-[9.5px] text-[var(--rd-text-tertiary)] uppercase">
+                    {{ project.category === 'Maintenance Mode' ? 'Stable' : 'Classic' }}
+                  </span>
+                </div>
+                <p class="mb-2 line-clamp-2 text-[13px] leading-relaxed text-[var(--rd-text-secondary)]">
+                  {{ project.description }}
+                </p>
+                <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-[var(--rd-text-tertiary)]">
+                  <span class="truncate">{{ project.tags?.filter(Boolean).slice(0, 3).join(' · ') }}</span>
+                  <UIcon name="i-lucide-arrow-up-right" class="size-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--rd-text)]" />
+                </div>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </div>

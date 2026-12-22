@@ -51,10 +51,20 @@ function scrollShelf(delta: number) {
   shelfRef.value?.scrollBy({ left: delta, behavior: 'smooth' })
 }
 
+function isSpotlightTool(title: string) {
+  const lower = title.toLowerCase()
+  return lower.includes('karya sutra') || lower.includes('html playground')
+}
+
 const toolProjects = computed(() => {
-  const list = projects.value || []
-  return list
+  const list = (projects.value || [])
     .filter(p => !p.title.toLowerCase().includes('neoncv') && !p.title.toLowerCase().includes('gatha'))
+  return [...list]
+    .sort((a, b) => {
+      const aPri = a.title.toLowerCase().includes('karya sutra') ? 0 : (a.title.toLowerCase().includes('html playground') ? 1 : 2)
+      const bPri = b.title.toLowerCase().includes('karya sutra') ? 0 : (b.title.toLowerCase().includes('html playground') ? 1 : 2)
+      return aPri - bPri
+    })
     .slice(0, 6)
 })
 
@@ -111,7 +121,7 @@ function getToolIcon(title: string) {
         <div class="max-w-3xl">
           <h1 class="mb-5 text-4xl leading-[1.03] font-bold tracking-[-0.04em] text-[var(--rd-text)] sm:text-6xl">
             Rahul Dhole<br>
-            <span class="font-medium text-[var(--rd-text-secondary)]">Builder, Systems Engineer &amp; Visual Thinker.</span>
+            <span class="font-medium text-[var(--rd-text-secondary)]">Full-Stack Generalist, Product Builder &amp; Systems Engineer.</span>
           </h1>
           <p class="mb-8 max-w-[600px] text-base leading-relaxed text-[var(--rd-text-secondary)] sm:text-lg">
             I ship AI products, resilient full-stack platforms, and developer tools—and distill big ideas in AI, science, and philosophy into 60-second visual essays.
@@ -394,8 +404,17 @@ function getToolIcon(title: string) {
               <div v-else class="grid size-8 place-items-center rounded-[10px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]">
                 <UIcon :name="getToolIcon(tool.title)" class="size-4" />
               </div>
-              <span class="rounded-full border border-[var(--rd-glass-border)] px-2 py-0.5 font-mono text-[10px] text-[var(--rd-text-tertiary)]">
-                {{ getCompanionVideoForProject(tool.title) ? 'App + Reel' : (tool.category === 'Actively Maintained' ? 'Active' : 'Tool') }}
+              <span
+                class="rounded-full border px-2 py-0.5 font-mono text-[10px]"
+                :class="isSpotlightTool(tool.title)
+                  ? 'border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] font-semibold text-[var(--rd-text)]'
+                  : 'border-[var(--rd-glass-border)] text-[var(--rd-text-tertiary)]'"
+              >
+                {{ getCompanionVideoForProject(tool.title)
+                  ? 'Featured · Reel'
+                  : (isSpotlightTool(tool.title)
+                    ? 'Featured'
+                    : (tool.category === 'Actively Maintained' ? 'Active' : 'Tool')) }}
               </span>
             </div>
             <h4 class="text-[15px] font-semibold tracking-tight text-[var(--rd-text)]">{{ tool.title }}</h4>
@@ -472,48 +491,13 @@ function getToolIcon(title: string) {
             ? 'rd-scrollbar-thin flex gap-3.5 overflow-x-auto pb-4 pt-1 snap-x snap-proximity'
             : 'grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'"
         >
-          <button
+          <VideoEssayCard
             v-for="video in filteredVideos"
             :key="video.id"
-            type="button"
-            class="group relative flex aspect-[9/16] flex-col justify-between overflow-hidden rounded-[22px] border border-white/15 p-4 text-left text-white transition duration-300 hover:-translate-y-1 hover:border-white/35 hover:shadow-2xl"
+            :video="video"
             :class="selectedVideoCat === 'All' ? 'w-[218px] shrink-0 snap-start' : 'w-full'"
-            @click="activeVideo = video"
-          >
-            <div
-              class="absolute inset-0 z-0 transition duration-500 group-hover:scale-105"
-              :style="{ background: video.gradient }"
-            />
-            <div class="pointer-events-none absolute top-[18%] -right-3 z-0 text-[88px] leading-none font-extrabold tracking-tighter opacity-15">
-              {{ video.glyph }}
-            </div>
-            <div class="absolute inset-0 z-[1]" style="background: linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.08) 42%, rgba(0,0,0,0.82) 100%)" />
-
-            <div class="relative z-[2] flex items-center justify-between gap-2">
-              <span class="rounded-full border border-white/20 bg-zinc-950/45 px-2 py-1 font-mono text-[9.5px] font-semibold tracking-wider uppercase backdrop-blur-md">
-                {{ video.cat }}
-              </span>
-              <span class="grid size-8 place-items-center rounded-full border border-white/30 bg-white/20 backdrop-blur-md transition group-hover:scale-110 group-hover:bg-white group-hover:text-zinc-950">
-                <UIcon name="i-lucide-play" class="size-3.5 fill-current" />
-              </span>
-            </div>
-
-            <div class="relative z-[2]">
-              <h3 class="mb-1.5 text-[15.5px] leading-snug font-bold tracking-tight">
-                {{ video.title }}
-              </h3>
-              <p class="mb-2.5 text-[11.5px] leading-relaxed text-white/75">
-                {{ video.hook }}
-              </p>
-              <div class="flex items-center justify-between font-mono text-[10px] text-white/75">
-                <span>{{ video.ytId ? 'YouTube · IG' : 'IG Reel' }}</span>
-                <span v-if="video.companionLabel" class="rounded-full bg-white/15 px-2 py-0.5 font-semibold text-white">
-                  {{ video.companionType === 'essay' ? 'Essay' : 'App' }}
-                </span>
-                <span v-else>60s</span>
-              </div>
-            </div>
-          </button>
+            @select="activeVideo = $event"
+          />
         </div>
 
         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--rd-text-tertiary)]">
@@ -648,7 +632,7 @@ function getToolIcon(title: string) {
                 Turning complex systems into calm software.
               </h3>
               <p class="text-[13.5px] leading-relaxed text-[var(--rd-text-secondary)]">
-                I specialize in Ruby on Rails, Vue / Nuxt, TypeScript, and Cloud DevOps—with a bias toward API-first design, ruthless developer experience, and owning systems end-to-end from infrastructure to UI polish.
+                I'm a stack-agnostic generalist—shipping across TypeScript (React/Next.js, Vue/Nuxt), Ruby on Rails, Python, PHP, and Cloud/Linux infrastructure—with a bias toward API-first design, sharp developer experience, and owning systems end-to-end from bare metal to UI polish.
               </p>
             </div>
             <div class="space-y-2.5">

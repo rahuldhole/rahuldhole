@@ -81,47 +81,14 @@ const filteredVideos = computed(() => {
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        <button
+        <VideoEssayCard
           v-for="video in filteredVideos"
           :key="video.id"
-          type="button"
-          class="group relative flex aspect-[9/16] w-full flex-col justify-between overflow-hidden rounded-[22px] border border-white/15 p-4 text-left text-white transition duration-300 hover:-translate-y-1 hover:border-white/35 hover:shadow-2xl"
-          @click="activeVideo = video"
-        >
-          <div
-            class="absolute inset-0 z-0 transition duration-500 group-hover:scale-105"
-            :style="{ background: video.gradient }"
-          />
-          <div class="pointer-events-none absolute top-[18%] -right-3 z-0 text-[88px] leading-none font-extrabold tracking-tighter opacity-15">
-            {{ video.glyph }}
-          </div>
-          <div class="absolute inset-0 z-[1]" style="background: linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.08) 42%, rgba(0,0,0,0.82) 100%)" />
-
-          <div class="relative z-[2] flex items-center justify-between gap-2">
-            <span class="rounded-full border border-white/20 bg-zinc-950/45 px-2 py-1 font-mono text-[9.5px] font-semibold tracking-wider uppercase backdrop-blur-md">
-              {{ video.cat }}
-            </span>
-            <span class="grid size-8 place-items-center rounded-full border border-white/30 bg-white/20 backdrop-blur-md transition group-hover:scale-110 group-hover:bg-white group-hover:text-zinc-950">
-              <UIcon name="i-lucide-play" class="size-3.5 fill-current" />
-            </span>
-          </div>
-
-          <div class="relative z-[2]">
-            <h2 class="mb-1.5 text-[15.5px] leading-snug font-bold tracking-tight">
-              {{ video.title }}
-            </h2>
-            <p class="mb-2.5 text-[11.5px] leading-relaxed text-white/75">
-              {{ video.hook }}
-            </p>
-            <div class="flex items-center justify-between font-mono text-[10px] text-white/75">
-              <span>{{ video.ytId ? 'YouTube · IG' : 'IG Reel' }}</span>
-              <span v-if="video.companionLabel" class="rounded-full bg-white/15 px-2 py-0.5 font-semibold text-white">
-                {{ video.companionType === 'essay' ? 'Essay' : 'App' }}
-              </span>
-              <span v-else>60s</span>
-            </div>
-          </div>
-        </button>
+          :video="video"
+          heading-tag="h2"
+          class="w-full"
+          @select="activeVideo = $event"
+        />
       </div>
 
       <div class="rd-glass mt-14 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
