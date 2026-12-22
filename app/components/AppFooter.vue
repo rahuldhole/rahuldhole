@@ -64,9 +64,11 @@ const socials = [
           <ul class="space-y-2 text-[var(--rd-text-secondary)]">
             <li><a href="https://neoncv.ai" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">NeonCV.ai</a></li>
             <li><a href="https://gathajewels.com" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Gatha Jewels</a></li>
-            <li><a href="https://prepajs.rahuldhole.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">PrepaJS</a></li>
+            <li><a href="https://karyasutra.rahuldhole.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Karya Sutra</a></li>
             <li><a href="https://html-playground.rahuldhole.com" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">HTML Playground</a></li>
+            <li><NuxtLink to="/projects#micro-apps" class="hover:text-[var(--rd-text)]">Micro Apps</NuxtLink></li>
             <li><a href="https://marketplace.visualstudio.com/items?itemName=RahulDhole.untangled-html" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Untangled HTML</a></li>
+            <li><a href="https://prepajs.rahuldhole.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">PrepaJS</a></li>
             <li><a href="https://quizya.rahuldhole.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Quizya</a></li>
           </ul>
         </div>
