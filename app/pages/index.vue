@@ -3,7 +3,7 @@ import {
   FLAGSHIP_STUDIES,
   VIDEO_CATEGORIES,
   VIDEO_ESSAYS,
-  getCompanionVideoForPost,
+  resolveCompanionVideoForPost,
   getCompanionVideoForProject,
   type FlagshipCaseStudy,
   type VideoCategory,
@@ -77,7 +77,7 @@ function matchesTrack(badgeLabel: string | undefined, track: WritingTrack) {
   if (track === 'Postmortems') return label.includes('postmortem')
   if (track === 'Homelab') return label.includes('homelab') || label.includes('proxmox') || label.includes('linux')
   if (track === 'Cloud & DevOps') return label.includes('cloud') || label.includes('devops') || label.includes('git') || label.includes('security') || label.includes('network')
-  if (track === 'AI & Economy') return label.includes('ai')
+  if (track === 'AI & Economy') return /\bai\b|economy/.test(label)
   if (track === 'Bloopers') return label.includes('blooper')
   return true
 }
@@ -134,7 +134,10 @@ function getToolIcon(title: string) {
               class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-6 py-3 text-sm font-semibold text-[var(--rd-accent-ink)] shadow-lg transition hover:-translate-y-0.5 hover:opacity-90"
             >
               Book a Call
-              <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+              <UIcon
+                name="i-lucide-arrow-up-right"
+                class="size-4"
+              />
             </a>
             <NuxtLink
               to="/projects"
@@ -156,14 +159,24 @@ function getToolIcon(title: string) {
             class="rd-glass group flex items-center gap-3 rounded-[14px] p-2.5 pr-3.5 text-left transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
             @click="activeStudy = FLAGSHIP_STUDIES.neoncv"
           >
-            <div class="grid size-12 shrink-0 place-items-center rounded-[10px] text-sm font-bold text-white" style="background:linear-gradient(135deg,#2563eb,#7c3aed)">
+            <div
+              class="grid size-12 shrink-0 place-items-center rounded-[10px] text-sm font-bold text-white"
+              style="background:linear-gradient(135deg,#2563eb,#7c3aed)"
+            >
               N
             </div>
             <div class="min-w-0 flex-1">
-              <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">NeonCV.ai</div>
-              <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">AI SaaS · Flagship</div>
+              <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">
+                NeonCV.ai
+              </div>
+              <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">
+                AI SaaS · Flagship
+              </div>
             </div>
-            <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100"
+            />
           </button>
 
           <button
@@ -171,14 +184,24 @@ function getToolIcon(title: string) {
             class="rd-glass group flex items-center gap-3 rounded-[14px] p-2.5 pr-3.5 text-left transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
             @click="activeStudy = FLAGSHIP_STUDIES.gatha"
           >
-            <div class="grid size-12 shrink-0 place-items-center rounded-[10px] text-sm font-bold text-white" style="background:linear-gradient(135deg,#b45309,#451a03)">
+            <div
+              class="grid size-12 shrink-0 place-items-center rounded-[10px] text-sm font-bold text-white"
+              style="background:linear-gradient(135deg,#b45309,#451a03)"
+            >
               G
             </div>
             <div class="min-w-0 flex-1">
-              <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">Gatha Jewels</div>
-              <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">Luxury E-Commerce · VTO</div>
+              <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">
+                Gatha Jewels
+              </div>
+              <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">
+                Luxury E-Commerce · VTO
+              </div>
             </div>
-            <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100"
+            />
           </button>
 
           <button
@@ -186,63 +209,100 @@ function getToolIcon(title: string) {
             class="rd-glass group flex items-center gap-3 rounded-[14px] p-2.5 pr-3.5 text-left transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
             @click="openVideoById('ai-endgame')"
           >
-            <div class="grid size-12 shrink-0 place-items-center rounded-[10px] text-white" style="background:linear-gradient(135deg,#0f172a,#38bdf8)">
-              <UIcon name="i-lucide-play" class="size-4 fill-current" />
+            <div
+              class="grid size-12 shrink-0 place-items-center rounded-[10px] text-white"
+              style="background:linear-gradient(135deg,#0f172a,#38bdf8)"
+            >
+              <UIcon
+                name="i-lucide-play"
+                class="size-4 fill-current"
+              />
             </div>
             <div class="min-w-0 flex-1">
-              <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">The AI Endgame</div>
-              <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">Essay + 60s Short</div>
+              <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">
+                The AI Endgame
+              </div>
+              <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">
+                Essay + 60s Short
+              </div>
             </div>
-            <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100"
+            />
           </button>
 
           <NuxtLink
             to="/blog/adding-nvidia-gpu-to-dell-r630-poweredge"
             class="rd-glass group flex items-center gap-3 rounded-[14px] p-2.5 pr-3.5 text-left transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
           >
-            <div class="grid size-12 shrink-0 place-items-center rounded-[10px] text-xs font-bold text-white" style="background:linear-gradient(135deg,#065f46,#022c22)">
+            <div
+              class="grid size-12 shrink-0 place-items-center rounded-[10px] text-xs font-bold text-white"
+              style="background:linear-gradient(135deg,#065f46,#022c22)"
+            >
               R6
             </div>
             <div class="min-w-0 flex-1">
               <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">1U Dell R630 Homelab</div>
               <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">GPU · Proxmox · LLMs</div>
             </div>
-            <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100"
+            />
           </NuxtLink>
 
           <NuxtLink
             to="/watch"
             class="rd-glass group flex items-center gap-3 rounded-[14px] p-2.5 pr-3.5 text-left transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
           >
-            <div class="grid size-12 shrink-0 place-items-center rounded-[10px] font-mono text-[11px] font-bold text-white" style="background:linear-gradient(135deg,#4f46e5,#db2777)">
+            <div
+              class="grid size-12 shrink-0 place-items-center rounded-[10px] font-mono text-[11px] font-bold text-white"
+              style="background:linear-gradient(135deg,#4f46e5,#db2777)"
+            >
               9:16
             </div>
             <div class="min-w-0 flex-1">
               <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">60-Second Visual Essays</div>
               <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">Curated Reels &amp; Shorts</div>
             </div>
-            <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100"
+            />
           </NuxtLink>
 
           <NuxtLink
             to="/about"
             class="rd-glass group flex items-center gap-3 rounded-[14px] p-2.5 pr-3.5 text-left transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
           >
-            <div class="grid size-12 shrink-0 place-items-center rounded-[10px] text-white" style="background:linear-gradient(135deg,#7c2d12,#be185d)">
-              <UIcon name="i-lucide-sparkles" class="size-4" />
+            <div
+              class="grid size-12 shrink-0 place-items-center rounded-[10px] text-white"
+              style="background:linear-gradient(135deg,#7c2d12,#be185d)"
+            >
+              <UIcon
+                name="i-lucide-sparkles"
+                class="size-4"
+              />
             </div>
             <div class="min-w-0 flex-1">
               <div class="truncate text-[13.5px] font-semibold tracking-tight text-[var(--rd-text)]">Beyond the Keyboard</div>
               <div class="truncate text-[11.5px] text-[var(--rd-text-secondary)]">Dance @rahul_pulse_ · Paris</div>
             </div>
-            <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 shrink-0 text-[var(--rd-text-tertiary)] opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100"
+            />
           </NuxtLink>
         </div>
       </div>
     </section>
 
     <!-- 01 · Flagship Work -->
-    <section id="work" class="py-16">
+    <section
+      id="work"
+      class="py-16"
+    >
       <div class="rd-container">
         <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -261,7 +321,10 @@ function getToolIcon(title: string) {
             class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
           >
             View all {{ projects?.length || 14 }} projects
-            <UIcon name="i-lucide-arrow-right" class="size-3.5" />
+            <UIcon
+              name="i-lucide-arrow-right"
+              class="size-3.5"
+            />
           </NuxtLink>
         </div>
 
@@ -293,9 +356,14 @@ function getToolIcon(title: string) {
                       <span>neoncv.ai</span>
                     </span>
                   </div>
-                  <div class="mb-2 text-[13px] font-bold tracking-tight">AI Resume · Auto Tracker · Huddle</div>
+                  <div class="mb-2 text-[13px] font-bold tracking-tight">
+                    AI Resume · Auto Tracker · Huddle
+                  </div>
                   <div class="space-y-1.5">
-                    <div class="h-1.5 w-[92%] rounded-full" style="background:linear-gradient(90deg,rgba(56,189,248,0.7),rgba(168,85,247,0.5))" />
+                    <div
+                      class="h-1.5 w-[92%] rounded-full"
+                      style="background:linear-gradient(90deg,rgba(56,189,248,0.7),rgba(168,85,247,0.5))"
+                    />
                     <div class="h-1.5 w-[74%] rounded-full bg-white/15" />
                     <div class="h-1.5 w-[56%] rounded-full bg-white/15" />
                   </div>
@@ -305,12 +373,18 @@ function getToolIcon(title: string) {
               <div class="mb-2 font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[var(--rd-text-tertiary)] uppercase">
                 Commercial Product · Founder
               </div>
-              <h3 class="mb-2 text-2xl font-bold tracking-tight text-[var(--rd-text)]">NeonCV.ai</h3>
+              <h3 class="mb-2 text-2xl font-bold tracking-tight text-[var(--rd-text)]">
+                NeonCV.ai
+              </h3>
               <p class="mb-4 text-sm leading-relaxed text-[var(--rd-text-secondary)]">
                 An end-to-end AI career copilot: tailored resume generation, automated job tracking, company-specific Huddle chats, and an AI interview assistant.
               </p>
               <div class="mb-5 flex flex-wrap gap-1.5">
-                <span v-for="tag in ['AI SaaS', 'Full-Stack', 'Interview Copilot', '@neoncv.ai_']" :key="tag" class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--rd-text-secondary)]">
+                <span
+                  v-for="tag in ['AI SaaS', 'Full-Stack', 'Interview Copilot', '@neoncv.ai_']"
+                  :key="tag"
+                  class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--rd-text-secondary)]"
+                >
                   {{ tag }}
                 </span>
               </div>
@@ -318,7 +392,10 @@ function getToolIcon(title: string) {
             <div class="flex items-center justify-between border-t border-[var(--rd-glass-border)] pt-3.5 text-[13px] font-semibold text-[var(--rd-text)]">
               <span class="font-medium text-[var(--rd-text-secondary)]">Product Case Study</span>
               <span class="inline-flex items-center gap-1.5 transition-all group-hover:gap-2.5">
-                Open Sheet <UIcon name="i-lucide-arrow-right" class="size-3.5" />
+                Open Sheet <UIcon
+                  name="i-lucide-arrow-right"
+                  class="size-3.5"
+                />
               </span>
             </div>
           </button>
@@ -350,9 +427,14 @@ function getToolIcon(title: string) {
                       <span>gathajewels.com</span>
                     </span>
                   </div>
-                  <div class="mb-2 text-[13px] font-bold tracking-tight">Luxury Storefront · Video Try-On</div>
+                  <div class="mb-2 text-[13px] font-bold tracking-tight">
+                    Luxury Storefront · Video Try-On
+                  </div>
                   <div class="space-y-1.5">
-                    <div class="h-1.5 w-[88%] rounded-full" style="background:linear-gradient(90deg,rgba(245,158,11,0.75),rgba(217,119,6,0.35))" />
+                    <div
+                      class="h-1.5 w-[88%] rounded-full"
+                      style="background:linear-gradient(90deg,rgba(245,158,11,0.75),rgba(217,119,6,0.35))"
+                    />
                     <div class="h-1.5 w-[66%] rounded-full bg-white/15" />
                     <div class="h-1.5 w-[48%] rounded-full bg-white/15" />
                   </div>
@@ -362,12 +444,18 @@ function getToolIcon(title: string) {
               <div class="mb-2 font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[var(--rd-text-tertiary)] uppercase">
                 Client Project · End-to-End
               </div>
-              <h3 class="mb-2 text-2xl font-bold tracking-tight text-[var(--rd-text)]">Gatha Jewels</h3>
+              <h3 class="mb-2 text-2xl font-bold tracking-tight text-[var(--rd-text)]">
+                Gatha Jewels
+              </h3>
               <p class="mb-4 text-sm leading-relaxed text-[var(--rd-text-secondary)]">
                 A bespoke luxury e-commerce experience built from the ground up with custom WooCommerce architecture and an immersive Video Try-On (VTO) flow.
               </p>
               <div class="mb-5 flex flex-wrap gap-1.5">
-                <span v-for="tag in ['WooCommerce', 'Custom Theme', 'Video Try-On', 'Luxury Retail']" :key="tag" class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--rd-text-secondary)]">
+                <span
+                  v-for="tag in ['WooCommerce', 'Custom Theme', 'Video Try-On', 'Luxury Retail']"
+                  :key="tag"
+                  class="rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--rd-text-secondary)]"
+                >
                   {{ tag }}
                 </span>
               </div>
@@ -375,7 +463,10 @@ function getToolIcon(title: string) {
             <div class="flex items-center justify-between border-t border-[var(--rd-glass-border)] pt-3.5 text-[13px] font-semibold text-[var(--rd-text)]">
               <span class="font-medium text-[var(--rd-text-secondary)]">Client Case Study</span>
               <span class="inline-flex items-center gap-1.5 transition-all group-hover:gap-2.5">
-                Open Sheet <UIcon name="i-lucide-arrow-right" class="size-3.5" />
+                Open Sheet <UIcon
+                  name="i-lucide-arrow-right"
+                  class="size-3.5"
+                />
               </span>
             </div>
           </button>
@@ -401,8 +492,14 @@ function getToolIcon(title: string) {
                   class="size-full object-contain"
                 >
               </div>
-              <div v-else class="grid size-8 place-items-center rounded-[10px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]">
-                <UIcon :name="getToolIcon(tool.title)" class="size-4" />
+              <div
+                v-else
+                class="grid size-8 place-items-center rounded-[10px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]"
+              >
+                <UIcon
+                  :name="getToolIcon(tool.title)"
+                  class="size-4"
+                />
               </div>
               <span
                 class="rounded-full border px-2 py-0.5 font-mono text-[10px]"
@@ -417,7 +514,9 @@ function getToolIcon(title: string) {
                     : (tool.category === 'Actively Maintained' ? 'Active' : 'Tool')) }}
               </span>
             </div>
-            <h4 class="text-[15px] font-semibold tracking-tight text-[var(--rd-text)]">{{ tool.title }}</h4>
+            <h4 class="text-[15px] font-semibold tracking-tight text-[var(--rd-text)]">
+              {{ tool.title }}
+            </h4>
             <p class="line-clamp-2 flex-1 text-[13px] leading-relaxed text-[var(--rd-text-secondary)]">
               {{ tool.description }}
             </p>
@@ -428,7 +527,10 @@ function getToolIcon(title: string) {
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1 text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
               >
-                Visit <UIcon name="i-lucide-arrow-up-right" class="size-3.5" />
+                Visit <UIcon
+                  name="i-lucide-arrow-up-right"
+                  class="size-3.5"
+                />
               </a>
               <button
                 v-if="getCompanionVideoForProject(tool.title)"
@@ -436,10 +538,16 @@ function getToolIcon(title: string) {
                 class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
                 @click="activeVideo = getCompanionVideoForProject(tool.title)"
               >
-                <UIcon name="i-lucide-play" class="size-3 fill-current" />
+                <UIcon
+                  name="i-lucide-play"
+                  class="size-3 fill-current"
+                />
                 Watch Reel
               </button>
-              <span v-else class="font-mono text-[10.5px] text-[var(--rd-text-tertiary)]">
+              <span
+                v-else
+                class="font-mono text-[10.5px] text-[var(--rd-text-tertiary)]"
+              >
                 {{ tool.tags?.filter(Boolean).slice(0, 2).join(' · ') }}
               </span>
             </div>
@@ -453,7 +561,10 @@ function getToolIcon(title: string) {
     </section>
 
     <!-- 02 · 60-Second Visual Essays -->
-    <section id="watch" class="py-16">
+    <section
+      id="watch"
+      class="py-16"
+    >
       <div class="rd-container">
         <div class="mb-7 flex flex-wrap items-end justify-between gap-5">
           <div>
@@ -503,18 +614,30 @@ function getToolIcon(title: string) {
         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--rd-text-tertiary)]">
           <div class="flex items-center gap-3">
             <span class="font-mono">{{ filteredVideos.length }} curated essays</span>
-            <NuxtLink to="/watch" class="inline-flex items-center gap-1 font-medium text-[var(--rd-text-secondary)] hover:text-[var(--rd-text)]">
-              Open full gallery <UIcon name="i-lucide-arrow-right" class="size-3" />
+            <NuxtLink
+              to="/watch"
+              class="inline-flex items-center gap-1 font-medium text-[var(--rd-text-secondary)] hover:text-[var(--rd-text)]"
+            >
+              Open full gallery <UIcon
+                name="i-lucide-arrow-right"
+                class="size-3"
+              />
             </NuxtLink>
           </div>
-          <div v-if="selectedVideoCat === 'All'" class="flex gap-1.5">
+          <div
+            v-if="selectedVideoCat === 'All'"
+            class="flex gap-1.5"
+          >
             <button
               type="button"
               class="grid size-8 place-items-center rounded-full border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)] transition hover:border-[var(--rd-glass-border-strong)]"
               aria-label="Scroll left"
               @click="scrollShelf(-460)"
             >
-              <UIcon name="i-lucide-arrow-left" class="size-3.5" />
+              <UIcon
+                name="i-lucide-arrow-left"
+                class="size-3.5"
+              />
             </button>
             <button
               type="button"
@@ -522,7 +645,10 @@ function getToolIcon(title: string) {
               aria-label="Scroll right"
               @click="scrollShelf(460)"
             >
-              <UIcon name="i-lucide-arrow-right" class="size-3.5" />
+              <UIcon
+                name="i-lucide-arrow-right"
+                class="size-3.5"
+              />
             </button>
           </div>
         </div>
@@ -530,7 +656,10 @@ function getToolIcon(title: string) {
     </section>
 
     <!-- 03 · Deep Writing -->
-    <section id="writing" class="py-16">
+    <section
+      id="writing"
+      class="py-16"
+    >
       <div class="rd-container">
         <div class="mb-7 flex flex-wrap items-end justify-between gap-5">
           <div>
@@ -572,7 +701,10 @@ function getToolIcon(title: string) {
               {{ new Date(post.date).toLocaleDateString('en', { month: 'short', year: 'numeric' }) }}
             </span>
             <div class="min-w-0">
-              <NuxtLink :to="post.path" class="block">
+              <NuxtLink
+                :to="post.path"
+                class="block"
+              >
                 <h3 class="mb-0.5 text-[15.5px] font-semibold tracking-tight text-[var(--rd-text)] hover:underline">
                   {{ post.title }}
                 </h3>
@@ -583,12 +715,15 @@ function getToolIcon(title: string) {
             </div>
             <div class="mt-1 flex shrink-0 flex-wrap items-center gap-2 sm:mt-0">
               <button
-                v-if="getCompanionVideoForPost(post.path)"
+                v-if="resolveCompanionVideoForPost(post)"
                 type="button"
                 class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
-                @click="activeVideo = getCompanionVideoForPost(post.path)"
+                @click="activeVideo = resolveCompanionVideoForPost(post)"
               >
-                <UIcon name="i-lucide-play" class="size-3 fill-current" />
+                <UIcon
+                  name="i-lucide-play"
+                  class="size-3 fill-current"
+                />
                 Watch 60s Short
               </button>
               <span class="rounded-full border border-[var(--rd-glass-border)] px-2.5 py-1 font-mono text-[10.5px] whitespace-nowrap text-[var(--rd-text-tertiary)]">
@@ -604,14 +739,20 @@ function getToolIcon(title: string) {
             class="inline-flex items-center gap-1.5 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-4 py-2 text-xs font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
           >
             Browse all {{ posts?.length || 39 }} articles
-            <UIcon name="i-lucide-arrow-right" class="size-3.5" />
+            <UIcon
+              name="i-lucide-arrow-right"
+              class="size-3.5"
+            />
           </NuxtLink>
         </div>
       </div>
     </section>
 
     <!-- 04 · About & Off-Duty Bento -->
-    <section id="about" class="py-16">
+    <section
+      id="about"
+      class="py-16"
+    >
       <div class="rd-container">
         <div class="mb-7">
           <div class="mb-2 font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase">
@@ -664,7 +805,10 @@ function getToolIcon(title: string) {
               class="inline-flex items-center gap-1.5 self-start rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
             >
               Read Homelab Logs
-              <UIcon name="i-lucide-arrow-right" class="size-3" />
+              <UIcon
+                name="i-lucide-arrow-right"
+                class="size-3"
+              />
             </NuxtLink>
           </div>
 
@@ -690,14 +834,23 @@ function getToolIcon(title: string) {
               class="inline-flex items-center gap-1.5 self-start rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
             >
               @rahul_pulse_
-              <UIcon name="i-lucide-arrow-up-right" class="size-3" />
+              <UIcon
+                name="i-lucide-arrow-up-right"
+                class="size-3"
+              />
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <ProjectCaseSheet :study="activeStudy" @close="activeStudy = null" />
-    <VideoTheaterModal :video="activeVideo" @close="activeVideo = null" />
+    <ProjectCaseSheet
+      :study="activeStudy"
+      @close="activeStudy = null"
+    />
+    <VideoTheaterModal
+      :video="activeVideo"
+      @close="activeVideo = null"
+    />
   </div>
 </template>

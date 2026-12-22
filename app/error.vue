@@ -92,8 +92,13 @@ const handleError = () => clearError({ redirect: '/' })
     <AppFooter />
 
     <ClientOnly>
-      <LazyUContentSearch :files="files" shortcut="meta_k" :navigation="navigation" :links="links"
-        :fuse="{ resultLimit: 42 }" />
+      <LazyUContentSearch
+        :files="files"
+        shortcut="meta_k"
+        :navigation="navigation"
+        :links="links"
+        :fuse="{ resultLimit: 42 }"
+      />
     </ClientOnly>
 
     <UToaster />

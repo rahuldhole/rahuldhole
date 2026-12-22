@@ -53,7 +53,12 @@ const flagshipGroups = computed(() => {
   const categories = ['Commercial Products', 'Client Projects']
   return categories.map(cat => ({
     name: cat,
-    items: sortedProjects.value.filter(p => p.category === cat)
+    items: sortedProjects.value
+      .filter(p => p.category === cat)
+      .map(p => ({
+        ...p,
+        study: getFlagshipStudyByTitle(p.title)
+      }))
   })).filter(g => g.items.length > 0)
 })
 
@@ -117,7 +122,10 @@ defineOgImageComponent('Saas')
 </script>
 
 <template>
-  <section v-if="page" class="py-16 sm:py-20">
+  <section
+    v-if="page"
+    class="py-16 sm:py-20"
+  >
     <div class="rd-container">
       <div class="mb-10 max-w-3xl">
         <div class="mb-3 font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase">
@@ -143,7 +151,10 @@ defineOgImageComponent('Saas')
             class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:-translate-y-0.5 hover:bg-[var(--rd-surface-hover)]"
           >
             View on GitHub
-            <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+            <UIcon
+              name="i-lucide-arrow-up-right"
+              class="size-4"
+            />
           </a>
         </div>
       </div>
@@ -171,10 +182,17 @@ defineOgImageComponent('Saas')
         </span>
       </div>
 
-      <div v-if="projects" class="flex flex-col gap-16 sm:gap-20">
+      <div
+        v-if="projects"
+        class="flex flex-col gap-16 sm:gap-20"
+      >
         <!-- Flagships: Commercial Products & Client Projects -->
         <template v-if="showFlagships && flagshipGroups.length > 0">
-          <div v-for="group in flagshipGroups" :key="group.name" class="flex flex-col gap-6">
+          <div
+            v-for="group in flagshipGroups"
+            :key="group.name"
+            class="flex flex-col gap-6"
+          >
             <div class="flex items-center gap-4">
               <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
                 {{ group.name }}
@@ -202,7 +220,7 @@ defineOgImageComponent('Saas')
                   </div>
 
                   <p class="mb-5 text-[15px] leading-relaxed text-[var(--rd-text-secondary)]">
-                    {{ getFlagshipStudyByTitle(project.title)?.description || project.description }}
+                    {{ project.study?.description || project.description }}
                   </p>
 
                   <div class="mb-6 flex flex-wrap gap-2">
@@ -223,28 +241,37 @@ defineOgImageComponent('Saas')
                       class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
                     >
                       Visit Product
-                      <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+                      <UIcon
+                        name="i-lucide-arrow-up-right"
+                        class="size-4"
+                      />
                     </a>
 
                     <button
-                      v-if="getFlagshipStudyByTitle(project.title)"
+                      v-if="project.study"
                       type="button"
                       class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
-                      @click="activeStudy = getFlagshipStudyByTitle(project.title)"
+                      @click="activeStudy = project.study"
                     >
                       Case Study
-                      <UIcon name="i-lucide-arrow-right" class="size-4" />
+                      <UIcon
+                        name="i-lucide-arrow-right"
+                        class="size-4"
+                      />
                     </button>
 
                     <a
-                      v-if="getFlagshipStudyByTitle(project.title)?.socialUrl"
-                      :href="getFlagshipStudyByTitle(project.title)?.socialUrl"
+                      v-if="project.study?.socialUrl"
+                      :href="project.study.socialUrl"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="inline-flex items-center gap-1.5 rounded-full border border-[var(--rd-glass-border)] px-3.5 py-2 text-xs font-medium text-[var(--rd-text-secondary)] transition hover:border-[var(--rd-glass-border-strong)] hover:text-[var(--rd-text)]"
                     >
-                      <UIcon name="i-simple-icons-instagram" class="size-3.5" />
-                      {{ getFlagshipStudyByTitle(project.title)?.socialLabel }}
+                      <UIcon
+                        name="i-simple-icons-instagram"
+                        class="size-3.5"
+                      />
+                      {{ project.study.socialLabel }}
                     </a>
                   </div>
                 </div>
@@ -252,12 +279,12 @@ defineOgImageComponent('Saas')
                 <!-- Right-hand Showcase Panel -->
                 <div
                   class="relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-white/15 p-5 text-white shadow-lg"
-                  :style="getFlagshipStudyByTitle(project.title)?.bannerStyle || 'background: linear-gradient(135deg, #111827 0%, #1f2937 100%)'"
+                  :style="project.study?.bannerStyle || 'background: linear-gradient(135deg, #111827 0%, #1f2937 100%)'"
                 >
                   <div class="mb-5 flex items-center justify-between gap-3">
                     <img
-                      v-if="getFlagshipStudyByTitle(project.title)?.logo || project.image"
-                      :src="getFlagshipStudyByTitle(project.title)?.logo || project.image"
+                      v-if="project.study?.logo || project.image"
+                      :src="project.study?.logo || project.image"
                       :alt="`${project.title} emblem`"
                       class="h-7 w-auto max-w-[120px] object-contain"
                     >
@@ -268,14 +295,14 @@ defineOgImageComponent('Saas')
 
                   <div>
                     <div class="mb-3 text-lg leading-snug font-bold tracking-tight">
-                      {{ getFlagshipStudyByTitle(project.title)?.subtitle || project.title }}
+                      {{ project.study?.subtitle || project.title }}
                     </div>
                     <ul
-                      v-if="getFlagshipStudyByTitle(project.title)?.highlights?.length"
+                      v-if="project.study?.highlights?.length"
                       class="space-y-2 text-[12px] leading-relaxed text-white/85"
                     >
                       <li
-                        v-for="item in getFlagshipStudyByTitle(project.title)?.highlights.slice(0, 3)"
+                        v-for="item in project.study.highlights.slice(0, 3)"
                         :key="item"
                         class="flex items-start gap-2"
                       >
@@ -291,7 +318,10 @@ defineOgImageComponent('Saas')
         </template>
 
         <!-- Spotlight Builds: Promoted Second to Flagships -->
-        <div v-if="showSpotlight && spotlightProjects.length > 0" class="flex flex-col gap-6">
+        <div
+          v-if="showSpotlight && spotlightProjects.length > 0"
+          class="flex flex-col gap-6"
+        >
           <div class="flex items-center gap-4">
             <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
               Featured Builds
@@ -367,7 +397,10 @@ defineOgImageComponent('Saas')
                     class="inline-flex items-center gap-1.5 rounded-full bg-[var(--rd-accent)] px-4 py-2 text-xs font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
                   >
                     Open App
-                    <UIcon name="i-lucide-arrow-up-right" class="size-3.5" />
+                    <UIcon
+                      name="i-lucide-arrow-up-right"
+                      class="size-3.5"
+                    />
                   </a>
 
                   <button
@@ -376,7 +409,10 @@ defineOgImageComponent('Saas')
                     class="inline-flex items-center gap-1.5 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-3.5 py-2 text-xs font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
                     @click="activeVideo = getCompanionVideoForProject(project.title)"
                   >
-                    <UIcon name="i-lucide-play" class="size-3.5 fill-current" />
+                    <UIcon
+                      name="i-lucide-play"
+                      class="size-3.5 fill-current"
+                    />
                     Watch Reel
                   </button>
                 </div>
@@ -386,7 +422,10 @@ defineOgImageComponent('Saas')
         </div>
 
         <!-- Actively Maintained Tools -->
-        <div v-if="showActiveTools && activeTools.length > 0" class="flex flex-col gap-6">
+        <div
+          v-if="showActiveTools && activeTools.length > 0"
+          class="flex flex-col gap-6"
+        >
           <div class="flex items-center gap-4">
             <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
               Actively Maintained
@@ -432,7 +471,11 @@ defineOgImageComponent('Saas')
                   >
                     {{ project.title }}
                   </a>
-                  <UIcon v-if="project.pinned" name="i-lucide-pin" class="mt-1 size-4 shrink-0 text-[var(--rd-text-tertiary)]" />
+                  <UIcon
+                    v-if="project.pinned"
+                    name="i-lucide-pin"
+                    class="mt-1 size-4 shrink-0 text-[var(--rd-text-tertiary)]"
+                  />
                 </div>
 
                 <p class="mb-5 flex-1 text-[13.5px] leading-relaxed text-[var(--rd-text-secondary)]">
@@ -456,7 +499,10 @@ defineOgImageComponent('Saas')
                     class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
                     @click="activeVideo = getCompanionVideoForProject(project.title)"
                   >
-                    <UIcon name="i-lucide-play" class="size-3 fill-current" />
+                    <UIcon
+                      name="i-lucide-play"
+                      class="size-3 fill-current"
+                    />
                     Watch Reel
                   </button>
                   <a
@@ -466,7 +512,10 @@ defineOgImageComponent('Saas')
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1 text-xs font-medium text-[var(--rd-text-secondary)] transition hover:text-[var(--rd-text)]"
                   >
-                    Visit <UIcon name="i-lucide-arrow-up-right" class="size-3.5" />
+                    Visit <UIcon
+                      name="i-lucide-arrow-up-right"
+                      class="size-3.5"
+                    />
                   </a>
                 </div>
               </div>
@@ -480,7 +529,10 @@ defineOgImageComponent('Saas')
         </div>
 
         <!-- More Builds & Utilities (Compact Quieter Index) -->
-        <div v-if="showMoreBuilds && moreBuildsProjects.length > 0" class="flex flex-col gap-5">
+        <div
+          v-if="showMoreBuilds && moreBuildsProjects.length > 0"
+          class="flex flex-col gap-5"
+        >
           <div class="flex items-center gap-4">
             <h2 class="font-mono text-xs font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase whitespace-nowrap">
               More Builds &amp; Utilities
@@ -511,7 +563,10 @@ defineOgImageComponent('Saas')
                 v-else
                 class="grid size-11 shrink-0 place-items-center rounded-[12px] border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text-tertiary)]"
               >
-                <UIcon name="i-lucide-box" class="size-4.5" />
+                <UIcon
+                  name="i-lucide-box"
+                  class="size-4.5"
+                />
               </div>
 
               <div class="min-w-0 flex-1">
@@ -528,7 +583,10 @@ defineOgImageComponent('Saas')
                 </p>
                 <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-[var(--rd-text-tertiary)]">
                   <span class="truncate">{{ project.tags?.filter(Boolean).slice(0, 3).join(' · ') }}</span>
-                  <UIcon name="i-lucide-arrow-up-right" class="size-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--rd-text)]" />
+                  <UIcon
+                    name="i-lucide-arrow-up-right"
+                    class="size-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--rd-text)]"
+                  />
                 </div>
               </div>
             </a>
@@ -537,7 +595,13 @@ defineOgImageComponent('Saas')
       </div>
     </div>
 
-    <ProjectCaseSheet :study="activeStudy" @close="activeStudy = null" />
-    <VideoTheaterModal :video="activeVideo" @close="activeVideo = null" />
+    <ProjectCaseSheet
+      :study="activeStudy"
+      @close="activeStudy = null"
+    />
+    <VideoTheaterModal
+      :video="activeVideo"
+      @close="activeVideo = null"
+    />
   </section>
 </template>

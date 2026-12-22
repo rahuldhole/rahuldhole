@@ -82,7 +82,10 @@ onBeforeUnmount(() => {
           aria-label="Open search"
           @click="openSearch"
         >
-          <UIcon name="i-lucide-search" class="size-3.5" />
+          <UIcon
+            name="i-lucide-search"
+            class="size-3.5"
+          />
           <span class="hidden sm:inline">Search</span>
           <kbd class="hidden rounded bg-zinc-500/15 px-1.5 py-0.5 font-mono text-[10px] text-[var(--rd-text)] sm:inline">⌘K</kbd>
         </button>
@@ -96,7 +99,10 @@ onBeforeUnmount(() => {
           aria-label="Toggle navigation menu"
           @click="mobileOpen = !mobileOpen"
         >
-          <UIcon :name="mobileOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-4" />
+          <UIcon
+            :name="mobileOpen ? 'i-lucide-x' : 'i-lucide-menu'"
+            class="size-4"
+          />
         </button>
       </div>
     </nav>

@@ -20,7 +20,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <section v-if="page" class="py-16 sm:py-20">
+  <section
+    v-if="page"
+    class="py-16 sm:py-20"
+  >
     <div class="rd-container max-w-4xl">
       <div class="mb-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div class="max-w-2xl">
@@ -42,7 +45,10 @@ useSeoMeta({
       </div>
 
       <div class="rd-glass prose prose-zinc dark:prose-invert max-w-none rounded-[28px] p-6 sm:p-10">
-        <MDC :value="page.content" unwrap="p" />
+        <MDC
+          :value="page.content"
+          unwrap="p"
+        />
       </div>
 
       <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -63,7 +69,10 @@ useSeoMeta({
             class="inline-flex items-center gap-1.5 self-start rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
           >
             Read Homelab Logs
-            <UIcon name="i-lucide-arrow-right" class="size-3.5" />
+            <UIcon
+              name="i-lucide-arrow-right"
+              class="size-3.5"
+            />
           </NuxtLink>
         </div>
 
@@ -89,7 +98,10 @@ useSeoMeta({
             class="inline-flex items-center gap-1.5 self-start rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
           >
             @rahul_pulse_
-            <UIcon name="i-lucide-arrow-up-right" class="size-3.5" />
+            <UIcon
+              name="i-lucide-arrow-up-right"
+              class="size-3.5"
+            />
           </a>
         </div>
       </div>

@@ -40,14 +40,20 @@ const socials = [
         >
           <div class="flex items-center gap-4">
             <div class="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--rd-accent)] text-[var(--rd-accent-ink)]">
-              <UIcon name="i-lucide-mail" class="size-5" />
+              <UIcon
+                name="i-lucide-mail"
+                class="size-5"
+              />
             </div>
             <div>
               <div class="font-mono text-[10.5px] font-semibold tracking-wider text-[var(--rd-text-tertiary)] uppercase">Direct Email</div>
               <div class="text-base font-semibold text-[var(--rd-text)]">mail@rahuldhole.com</div>
             </div>
           </div>
-          <UIcon name="i-lucide-arrow-up-right" class="size-4 text-[var(--rd-text-tertiary)] transition group-hover:text-[var(--rd-text)]" />
+          <UIcon
+            name="i-lucide-arrow-up-right"
+            class="size-4 text-[var(--rd-text-tertiary)] transition group-hover:text-[var(--rd-text)]"
+          />
         </a>
 
         <a
@@ -58,14 +64,20 @@ const socials = [
         >
           <div class="flex items-center gap-4">
             <div class="grid size-12 shrink-0 place-items-center rounded-2xl border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]">
-              <UIcon name="i-lucide-calendar" class="size-5" />
+              <UIcon
+                name="i-lucide-calendar"
+                class="size-5"
+              />
             </div>
             <div>
               <div class="font-mono text-[10.5px] font-semibold tracking-wider text-[var(--rd-text-tertiary)] uppercase">Meeting</div>
               <div class="text-base font-semibold text-[var(--rd-text)]">Schedule a Call</div>
             </div>
           </div>
-          <UIcon name="i-lucide-arrow-up-right" class="size-4 text-[var(--rd-text-tertiary)] transition group-hover:text-[var(--rd-text)]" />
+          <UIcon
+            name="i-lucide-arrow-up-right"
+            class="size-4 text-[var(--rd-text-tertiary)] transition group-hover:text-[var(--rd-text)]"
+          />
         </a>
       </div>
 
@@ -83,7 +95,10 @@ const socials = [
           class="rd-glass group flex items-center gap-3 rounded-[18px] p-4 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)]"
         >
           <div class="grid size-9 shrink-0 place-items-center rounded-xl border border-[var(--rd-glass-border)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)]">
-            <UIcon :name="item.icon" class="size-4" />
+            <UIcon
+              :name="item.icon"
+              class="size-4"
+            />
           </div>
           <div class="min-w-0 flex-1">
             <div class="truncate text-sm font-semibold text-[var(--rd-text)]">{{ item.title }}</div>

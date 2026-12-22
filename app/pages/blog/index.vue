@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getCompanionVideoForPost, type VideoEssay } from '~/data/videos'
+import { resolveCompanionVideoForPost, type VideoEssay } from '~/data/videos'
 
 const route = useRoute()
 
@@ -89,7 +89,10 @@ const remainingPosts = computed(() => filteredPosts.value.slice(1))
         </span>
       </div>
 
-      <div v-if="featuredPost" class="space-y-6">
+      <div
+        v-if="featuredPost"
+        class="space-y-6"
+      >
         <!-- Featured Article Card -->
         <div class="rd-glass group relative overflow-hidden rounded-[28px] p-7 transition hover:-translate-y-0.5 hover:border-[var(--rd-glass-border-strong)] sm:p-10">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -102,17 +105,23 @@ const remainingPosts = computed(() => filteredPosts.value.slice(1))
               </span>
             </div>
             <button
-              v-if="getCompanionVideoForPost(featuredPost.path)"
+              v-if="resolveCompanionVideoForPost(featuredPost)"
               type="button"
               class="inline-flex items-center gap-1.5 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
-              @click="activeVideo = getCompanionVideoForPost(featuredPost.path)"
+              @click="activeVideo = resolveCompanionVideoForPost(featuredPost)"
             >
-              <UIcon name="i-lucide-play" class="size-3.5 fill-current" />
+              <UIcon
+                name="i-lucide-play"
+                class="size-3.5 fill-current"
+              />
               Watch 60s Short
             </button>
           </div>
 
-          <NuxtLink :to="featuredPost.path" class="mt-5 block">
+          <NuxtLink
+            :to="featuredPost.path"
+            class="mt-5 block"
+          >
             <h2 class="mb-3 max-w-3xl text-3xl leading-[1.08] font-bold tracking-[-0.03em] text-[var(--rd-text)] transition group-hover:underline sm:text-4xl">
               {{ featuredPost.title }}
             </h2>
@@ -121,13 +130,19 @@ const remainingPosts = computed(() => filteredPosts.value.slice(1))
             </p>
             <span class="inline-flex items-center gap-2 text-sm font-semibold text-[var(--rd-text)]">
               Read article
-              <UIcon name="i-lucide-arrow-right" class="size-4 transition group-hover:translate-x-1" />
+              <UIcon
+                name="i-lucide-arrow-right"
+                class="size-4 transition group-hover:translate-x-1"
+              />
             </span>
           </NuxtLink>
         </div>
 
         <!-- Scannable List of Remaining Posts -->
-        <div v-if="remainingPosts.length" class="rd-glass overflow-hidden rounded-[26px]">
+        <div
+          v-if="remainingPosts.length"
+          class="rd-glass overflow-hidden rounded-[26px]"
+        >
           <div
             v-for="post in remainingPosts"
             :key="post.path"
@@ -138,7 +153,10 @@ const remainingPosts = computed(() => filteredPosts.value.slice(1))
             </span>
 
             <div class="min-w-0">
-              <NuxtLink :to="post.path" class="block">
+              <NuxtLink
+                :to="post.path"
+                class="block"
+              >
                 <h3 class="mb-0.5 text-[15.5px] font-semibold tracking-tight text-[var(--rd-text)] hover:underline">
                   {{ post.title }}
                 </h3>
@@ -150,12 +168,15 @@ const remainingPosts = computed(() => filteredPosts.value.slice(1))
 
             <div class="mt-1 flex shrink-0 flex-wrap items-center gap-2 sm:mt-0">
               <button
-                v-if="getCompanionVideoForPost(post.path)"
+                v-if="resolveCompanionVideoForPost(post)"
                 type="button"
                 class="inline-flex items-center gap-1 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--rd-text)] transition hover:bg-[var(--rd-accent)] hover:text-[var(--rd-accent-ink)]"
-                @click="activeVideo = getCompanionVideoForPost(post.path)"
+                @click="activeVideo = resolveCompanionVideoForPost(post)"
               >
-                <UIcon name="i-lucide-play" class="size-3 fill-current" />
+                <UIcon
+                  name="i-lucide-play"
+                  class="size-3 fill-current"
+                />
                 Watch 60s Short
               </button>
               <span class="rounded-full border border-[var(--rd-glass-border)] px-2.5 py-1 font-mono text-[10.5px] whitespace-nowrap text-[var(--rd-text-tertiary)]">
@@ -167,6 +188,9 @@ const remainingPosts = computed(() => filteredPosts.value.slice(1))
       </div>
     </div>
 
-    <VideoTheaterModal :video="activeVideo" @close="activeVideo = null" />
+    <VideoTheaterModal
+      :video="activeVideo"
+      @close="activeVideo = null"
+    />
   </section>
 </template>

@@ -9,15 +9,32 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const closeBtnRef = ref<HTMLButtonElement | null>(null)
+let isLocked = false
+let lastFocusedElement: HTMLElement | null = null
+
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape' && props.study) {
     emit('close')
   }
 }
 
-watch(() => props.study, (val) => {
-  if (import.meta.client) {
-    document.body.style.overflow = val ? 'hidden' : ''
+watch(() => props.study, (val, oldVal) => {
+  if (!import.meta.client) return
+  if (val && !oldVal) {
+    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (!isLocked) {
+      lockBodyScroll()
+      isLocked = true
+    }
+    nextTick(() => closeBtnRef.value?.focus())
+  } else if (!val && oldVal) {
+    if (isLocked) {
+      unlockBodyScroll()
+      isLocked = false
+    }
+    nextTick(() => lastFocusedElement?.focus())
+    lastFocusedElement = null
   }
 })
 
@@ -27,8 +44,9 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
-  if (import.meta.client) {
-    document.body.style.overflow = ''
+  if (isLocked) {
+    unlockBodyScroll()
+    isLocked = false
   }
 })
 </script>
@@ -55,12 +73,16 @@ onBeforeUnmount(() => {
           class="relative max-h-[90vh] w-full max-w-[640px] overflow-y-auto rounded-[28px] border border-[var(--rd-glass-border-strong)] bg-[var(--rd-sheet-bg)] p-6 shadow-2xl sm:p-8"
         >
           <button
+            ref="closeBtnRef"
             type="button"
             class="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)] transition hover:scale-105 hover:bg-[var(--rd-surface-hover)]"
             aria-label="Close case study sheet"
             @click="emit('close')"
           >
-            <UIcon name="i-lucide-x" class="size-4" />
+            <UIcon
+              name="i-lucide-x"
+              class="size-4"
+            />
           </button>
 
           <div
@@ -123,7 +145,10 @@ onBeforeUnmount(() => {
               class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
             >
               {{ study.urlLabel }}
-              <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+              <UIcon
+                name="i-lucide-arrow-up-right"
+                class="size-4"
+              />
             </a>
 
             <a
@@ -133,7 +158,10 @@ onBeforeUnmount(() => {
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
             >
-              <UIcon name="i-simple-icons-instagram" class="size-4" />
+              <UIcon
+                name="i-simple-icons-instagram"
+                class="size-4"
+              />
               {{ study.socialLabel || 'Instagram' }}
             </a>
           </div>

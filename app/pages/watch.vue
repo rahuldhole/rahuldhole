@@ -93,8 +93,12 @@ const filteredVideos = computed(() => {
 
       <div class="rd-glass mt-14 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
         <div>
-          <h2 class="text-base font-semibold text-[var(--rd-text)]">Want more?</h2>
-          <p class="text-sm text-[var(--rd-text-secondary)]">Follow along on YouTube Shorts and Instagram Reels for new explainers.</p>
+          <h2 class="text-base font-semibold text-[var(--rd-text)]">
+            Want more?
+          </h2>
+          <p class="text-sm text-[var(--rd-text-secondary)]">
+            Follow along on YouTube Shorts and Instagram Reels for new explainers.
+          </p>
         </div>
         <div class="flex flex-wrap gap-2.5">
           <a
@@ -103,7 +107,10 @@ const filteredVideos = computed(() => {
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-4 py-2 text-xs font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
           >
-            <UIcon name="i-simple-icons-youtube" class="size-3.5" />
+            <UIcon
+              name="i-simple-icons-youtube"
+              class="size-3.5"
+            />
             YouTube Shorts
           </a>
           <a
@@ -112,13 +119,19 @@ const filteredVideos = computed(() => {
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-4 py-2 text-xs font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
           >
-            <UIcon name="i-simple-icons-instagram" class="size-3.5" />
+            <UIcon
+              name="i-simple-icons-instagram"
+              class="size-3.5"
+            />
             Instagram Reels
           </a>
         </div>
       </div>
     </div>
 
-    <VideoTheaterModal :video="activeVideo" @close="activeVideo = null" />
+    <VideoTheaterModal
+      :video="activeVideo"
+      @close="activeVideo = null"
+    />
   </section>
 </template>

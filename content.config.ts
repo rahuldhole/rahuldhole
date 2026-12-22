@@ -111,7 +111,20 @@ export const collections = {
       ),
       date: z.date(),
       badge: z.object({ label: z.string().nonempty() }),
-      pinned: z.boolean().optional()
+      pinned: z.boolean().optional(),
+      video: z.object({
+        id: z.string().optional(),
+        ytId: z.string().optional(),
+        igUrl: z.string().optional(),
+        title: z.string().optional(),
+        hook: z.string().optional(),
+        label: z.string().optional()
+      }).optional(),
+      externalLinks: z.array(z.object({
+        label: z.string().nonempty(),
+        url: z.string().nonempty(),
+        icon: z.string().optional()
+      })).optional()
     })
   }),
 

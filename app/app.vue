@@ -43,7 +43,7 @@ useHead({
         '@type': 'Person',
         'name': 'Rahul Dhole',
         'url': 'https://rahuldhole.com',
-        'jobTitle': 'Full-Stack Engineer',
+        'jobTitle': 'Full-Stack Generalist & Systems Engineer',
         'sameAs': [
           'https://linkedin.com/in/dholerahul',
           'https://github.com/rahuldhole',

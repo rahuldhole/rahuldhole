@@ -79,12 +79,18 @@ function onError() {
         {{ video.cat }}
       </span>
       <span class="grid size-8 place-items-center rounded-full border border-white/30 bg-white/20 backdrop-blur-md transition group-hover:scale-110 group-hover:bg-white group-hover:text-zinc-950">
-        <UIcon name="i-lucide-play" class="size-3.5 fill-current" />
+        <UIcon
+          name="i-lucide-play"
+          class="size-3.5 fill-current"
+        />
       </span>
     </div>
 
     <div class="relative z-[2] w-full">
-      <component :is="headingTag" class="mb-1.5 text-[15.5px] leading-snug font-bold tracking-tight">
+      <component
+        :is="headingTag"
+        class="mb-1.5 text-[15.5px] leading-snug font-bold tracking-tight"
+      >
         {{ video.title }}
       </component>
       <p class="mb-2.5 text-[11.5px] leading-relaxed text-white/80">
@@ -92,7 +98,10 @@ function onError() {
       </p>
       <div class="flex items-center justify-between font-mono text-[10px] text-white/80">
         <span>{{ video.ytId ? 'YouTube · IG' : 'IG Reel' }}</span>
-        <span v-if="video.companionLabel" class="rounded-full bg-white/15 px-2 py-0.5 font-semibold text-white backdrop-blur-sm">
+        <span
+          v-if="video.companionLabel"
+          class="rounded-full bg-white/15 px-2 py-0.5 font-semibold text-white backdrop-blur-sm"
+        >
           {{ video.companionType === 'essay' ? 'Essay' : 'App' }}
         </span>
         <span v-else>60s</span>

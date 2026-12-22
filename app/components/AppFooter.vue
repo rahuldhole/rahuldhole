@@ -39,7 +39,10 @@ const socials = [
             class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:-translate-y-0.5 hover:bg-[var(--rd-surface-hover)]"
           >
             Schedule a Call
-            <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+            <UIcon
+              name="i-lucide-arrow-up-right"
+              class="size-4"
+            />
           </a>
         </div>
       </div>
@@ -50,11 +53,36 @@ const socials = [
             Navigate
           </div>
           <ul class="space-y-2 text-[var(--rd-text-secondary)]">
-            <li><NuxtLink to="/" class="hover:text-[var(--rd-text)]">Home</NuxtLink></li>
-            <li><NuxtLink to="/projects" class="hover:text-[var(--rd-text)]">Projects</NuxtLink></li>
-            <li><NuxtLink to="/watch" class="hover:text-[var(--rd-text)]">Watch</NuxtLink></li>
-            <li><NuxtLink to="/blog" class="hover:text-[var(--rd-text)]">Blog</NuxtLink></li>
-            <li><NuxtLink to="/about" class="hover:text-[var(--rd-text)]">About</NuxtLink></li>
+            <li>
+              <NuxtLink
+                to="/"
+                class="hover:text-[var(--rd-text)]"
+              >Home</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/projects"
+                class="hover:text-[var(--rd-text)]"
+              >Projects</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/watch"
+                class="hover:text-[var(--rd-text)]"
+              >Watch</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/blog"
+                class="hover:text-[var(--rd-text)]"
+              >Blog</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/about"
+                class="hover:text-[var(--rd-text)]"
+              >About</NuxtLink>
+            </li>
           </ul>
         </div>
         <div>
@@ -62,14 +90,68 @@ const socials = [
             Featured
           </div>
           <ul class="space-y-2 text-[var(--rd-text-secondary)]">
-            <li><a href="https://neoncv.ai" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">NeonCV.ai</a></li>
-            <li><a href="https://gathajewels.com" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Gatha Jewels</a></li>
-            <li><a href="https://karyasutra.rahuldhole.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Karya Sutra</a></li>
-            <li><a href="https://html-playground.rahuldhole.com" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">HTML Playground</a></li>
-            <li><NuxtLink to="/projects#micro-apps" class="hover:text-[var(--rd-text)]">Micro Apps</NuxtLink></li>
-            <li><a href="https://marketplace.visualstudio.com/items?itemName=RahulDhole.untangled-html" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Untangled HTML</a></li>
-            <li><a href="https://prepajs.rahuldhole.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">PrepaJS</a></li>
-            <li><a href="https://quizya.rahuldhole.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Quizya</a></li>
+            <li>
+              <a
+                href="https://neoncv.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >NeonCV.ai</a>
+            </li>
+            <li>
+              <a
+                href="https://gathajewels.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >Gatha Jewels</a>
+            </li>
+            <li>
+              <a
+                href="https://karyasutra.rahuldhole.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >Karya Sutra</a>
+            </li>
+            <li>
+              <a
+                href="https://html-playground.rahuldhole.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >HTML Playground</a>
+            </li>
+            <li>
+              <NuxtLink
+                to="/projects#micro-apps"
+                class="hover:text-[var(--rd-text)]"
+              >Micro Apps</NuxtLink>
+            </li>
+            <li>
+              <a
+                href="https://marketplace.visualstudio.com/items?itemName=RahulDhole.untangled-html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >Untangled HTML</a>
+            </li>
+            <li>
+              <a
+                href="https://prepajs.rahuldhole.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >PrepaJS</a>
+            </li>
+            <li>
+              <a
+                href="https://quizya.rahuldhole.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >Quizya</a>
+            </li>
           </ul>
         </div>
         <div>
@@ -77,11 +159,46 @@ const socials = [
             Connect
           </div>
           <ul class="space-y-2 text-[var(--rd-text-secondary)]">
-            <li><a href="https://linkedin.com/in/dholerahul" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">LinkedIn</a></li>
-            <li><a href="https://x.com/rahul_dhole_" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">X</a></li>
-            <li><a href="https://www.instagram.com/rahul_dhole_/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Instagram</a></li>
-            <li><a href="https://www.youtube.com/@rahuldhole-official" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">YouTube</a></li>
-            <li><a href="https://www.instagram.com/rahul_pulse_/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rd-text)]">Dance (@rahul_pulse_)</a></li>
+            <li>
+              <a
+                href="https://linkedin.com/in/dholerahul"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >LinkedIn</a>
+            </li>
+            <li>
+              <a
+                href="https://x.com/rahul_dhole_"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >X</a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/rahul_dhole_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >Instagram</a>
+            </li>
+            <li>
+              <a
+                href="https://www.youtube.com/@rahuldhole-official"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >YouTube</a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/rahul_pulse_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--rd-text)]"
+              >Dance (@rahul_pulse_)</a>
+            </li>
           </ul>
         </div>
         <div>
@@ -89,10 +206,31 @@ const socials = [
             Legal
           </div>
           <ul class="space-y-2 text-[var(--rd-text-secondary)]">
-            <li><NuxtLink to="/privacy" class="hover:text-[var(--rd-text)]">Privacy Policy</NuxtLink></li>
-            <li><NuxtLink to="/terms" class="hover:text-[var(--rd-text)]">Terms of Service</NuxtLink></li>
-            <li><NuxtLink to="/contact" class="hover:text-[var(--rd-text)]">Contact</NuxtLink></li>
-            <li><a href="/rss.xml" target="_blank" class="hover:text-[var(--rd-text)]">RSS Feed</a></li>
+            <li>
+              <NuxtLink
+                to="/privacy"
+                class="hover:text-[var(--rd-text)]"
+              >Privacy Policy</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/terms"
+                class="hover:text-[var(--rd-text)]"
+              >Terms of Service</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/contact"
+                class="hover:text-[var(--rd-text)]"
+              >Contact</NuxtLink>
+            </li>
+            <li>
+              <a
+                href="/rss.xml"
+                target="_blank"
+                class="hover:text-[var(--rd-text)]"
+              >RSS Feed</a>
+            </li>
           </ul>
         </div>
       </div>
@@ -109,7 +247,10 @@ const socials = [
             :aria-label="social.label"
             class="grid size-8 place-items-center rounded-full text-[var(--rd-text-tertiary)] transition hover:bg-[var(--rd-pill-bg)] hover:text-[var(--rd-text)]"
           >
-            <UIcon :name="social.icon" class="size-4" />
+            <UIcon
+              :name="social.icon"
+              class="size-4"
+            />
           </a>
         </div>
       </div>

@@ -9,15 +9,32 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const closeBtnRef = ref<HTMLButtonElement | null>(null)
+let isLocked = false
+let lastFocusedElement: HTMLElement | null = null
+
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape' && props.video) {
     emit('close')
   }
 }
 
-watch(() => props.video, (val) => {
-  if (import.meta.client) {
-    document.body.style.overflow = val ? 'hidden' : ''
+watch(() => props.video, (val, oldVal) => {
+  if (!import.meta.client) return
+  if (val && !oldVal) {
+    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (!isLocked) {
+      lockBodyScroll()
+      isLocked = true
+    }
+    nextTick(() => closeBtnRef.value?.focus())
+  } else if (!val && oldVal) {
+    if (isLocked) {
+      unlockBodyScroll()
+      isLocked = false
+    }
+    nextTick(() => lastFocusedElement?.focus())
+    lastFocusedElement = null
   }
 })
 
@@ -27,8 +44,9 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
-  if (import.meta.client) {
-    document.body.style.overflow = ''
+  if (isLocked) {
+    unlockBodyScroll()
+    isLocked = false
   }
 })
 </script>
@@ -55,12 +73,16 @@ onBeforeUnmount(() => {
           class="relative grid max-h-[92vh] w-full max-w-[780px] grid-cols-1 gap-6 overflow-y-auto rounded-[28px] border border-[var(--rd-glass-border-strong)] bg-[var(--rd-sheet-bg)] p-5 shadow-2xl md:grid-cols-[310px_minmax(0,1fr)]"
         >
           <button
+            ref="closeBtnRef"
             type="button"
             class="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] text-[var(--rd-text)] transition hover:scale-105 hover:bg-[var(--rd-surface-hover)]"
             aria-label="Close video player"
             @click="emit('close')"
           >
-            <UIcon name="i-lucide-x" class="size-4" />
+            <UIcon
+              name="i-lucide-x"
+              class="size-4"
+            />
           </button>
 
           <div class="mx-auto aspect-[9/16] w-full max-w-[310px] overflow-hidden rounded-[18px] border border-white/15 bg-black">
@@ -94,7 +116,10 @@ onBeforeUnmount(() => {
                   class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:opacity-90"
                 >
                   Play Reel on Instagram
-                  <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+                  <UIcon
+                    name="i-lucide-arrow-up-right"
+                    class="size-4"
+                  />
                 </a>
               </div>
               <span class="font-mono text-[10px] text-white/70">Instagram-only Reel · No heavy embed</span>
@@ -103,7 +128,7 @@ onBeforeUnmount(() => {
 
           <div class="flex flex-col justify-center py-2 pr-2 md:pr-8">
             <span class="mb-2 font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--rd-text-tertiary)] uppercase">
-              {{ video.cat }} · 60-Second Visual Essay
+              {{ video.cat }} · {{ video.cat === 'Evolution in 10s' ? '10-Second Visual Essay' : 'Short Visual Essay' }}
             </span>
             <h2
               :id="`theater-title-${video.id}`"
@@ -130,7 +155,10 @@ onBeforeUnmount(() => {
                 class="inline-flex items-center gap-2 rounded-full bg-[var(--rd-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--rd-accent-ink)] transition hover:opacity-90"
               >
                 Watch on Instagram
-                <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+                <UIcon
+                  name="i-lucide-arrow-up-right"
+                  class="size-4"
+                />
               </a>
 
               <NuxtLink
@@ -140,7 +168,10 @@ onBeforeUnmount(() => {
                 @click="emit('close')"
               >
                 {{ video.companionLabel || 'Read Essay' }}
-                <UIcon name="i-lucide-arrow-right" class="size-4" />
+                <UIcon
+                  name="i-lucide-arrow-right"
+                  class="size-4"
+                />
               </NuxtLink>
 
               <a
@@ -151,7 +182,10 @@ onBeforeUnmount(() => {
                 class="inline-flex items-center gap-2 rounded-full border border-[var(--rd-glass-border-strong)] bg-[var(--rd-pill-bg)] px-5 py-2.5 text-sm font-medium text-[var(--rd-text)] transition hover:bg-[var(--rd-surface-hover)]"
               >
                 {{ video.companionLabel || 'Open App' }}
-                <UIcon name="i-lucide-arrow-up-right" class="size-4" />
+                <UIcon
+                  name="i-lucide-arrow-up-right"
+                  class="size-4"
+                />
               </a>
             </div>
           </div>

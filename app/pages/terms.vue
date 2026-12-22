@@ -25,7 +25,8 @@ useSeoMeta({
         <h3>2. Use License</h3>
         <ol type="a">
           <li>Permission is granted to temporarily download one copy of the materials (information or software) on Rahul Dhole's website for personal, non-commercial transitory viewing only.</li>
-          <li>This is the grant of a license, not a transfer of title, and under this license you may not:
+          <li>
+            This is the grant of a license, not a transfer of title, and under this license you may not:
             <ul>
               <li>modify or copy the materials;</li>
               <li>use the materials for any commercial purpose, or for any public display (commercial or non-commercial);</li>

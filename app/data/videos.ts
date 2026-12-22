@@ -220,7 +220,7 @@ export const FLAGSHIP_STUDIES: Record<'neoncv' | 'gatha', FlagshipCaseStudy> = {
   }
 }
 
-export function getVideoById(id: string): VideoEssay | null {
+function getVideoById(id: string): VideoEssay | null {
   return VIDEO_ESSAYS.find(v => v.id === id) || null
 }
 
@@ -231,8 +231,48 @@ export function getFlagshipStudyByTitle(title: string): FlagshipCaseStudy | null
   return null
 }
 
+export interface PostVideoFrontmatter {
+  id?: string
+  ytId?: string
+  igUrl?: string
+  title?: string
+  hook?: string
+  label?: string
+}
+
 export function getCompanionVideoForPost(path: string): VideoEssay | null {
   return VIDEO_ESSAYS.find(v => v.companionType === 'essay' && v.companionTarget === path) || null
+}
+
+export function resolveCompanionVideoForPost(
+  post: {
+    path: string
+    title?: string
+    description?: string
+    video?: PostVideoFrontmatter | null
+  } | null | undefined
+): VideoEssay | null {
+  if (!post) return null
+
+  if (post.video?.id) {
+    const matched = getVideoById(post.video.id)
+    if (matched) return matched
+  }
+
+  if (post.video && (post.video.ytId || post.video.igUrl)) {
+    return {
+      id: post.path.replace(/^\/blog\//, '') || 'video',
+      title: post.video.title || post.title || 'Companion Video',
+      hook: post.video.hook || post.description || '',
+      cat: 'AI & Future',
+      ytId: post.video.ytId || null,
+      igUrl: post.video.igUrl || 'https://www.instagram.com/rahul_dhole_/',
+      gradient: 'linear-gradient(155deg, #090d16 0%, #1d4ed8 55%, #0ea5e9 100%)',
+      glyph: '▶'
+    }
+  }
+
+  return getCompanionVideoForPost(post.path)
 }
 
 export function getCompanionVideoForProject(title: string): VideoEssay | null {

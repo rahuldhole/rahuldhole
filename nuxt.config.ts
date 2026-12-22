@@ -4,46 +4,9 @@ import { redirects } from './redirects'
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/image', '@nuxt/ui', '@nuxt/content', '@vueuse/nuxt', 'nuxt-og-image', '@nuxtjs/sitemap', '@nuxtjs/robots', 'nuxt-studio', 'motion-v/nuxt', '@barzhsieh/nuxt-content-mermaid'],
 
-  icon: {
-    serverBundle: 'local'
-  },
-
-  experimental: {
-    emitRouteChunkError: 'automatic'
-  },
-
-  build: {
-    transpile: ['motion-v']
-  },
-
-  vue: {
-    compilerOptions: {
-      isCustomElement: (tag) => tag === 'giscus-widget'
-    }
-  },
-
-  site: {
-    url: 'https://rahuldhole.com',
-    name: 'Rahul Dhole',
-    description: 'Full-Stack Engineer based in Paris specializing in Ruby on Rails, Vue.js, and Cloud DevOps.'
-  },
-
-  robots: {
-    disallow: ['/login', '/signup', '/_studio'],
-    allow: '/'
-  },
-
-  routeRules: redirects,
-
-  sitemap: {
-    exclude: ['/login', '/signup', '/_studio']
-  },
-
   // devtools: {
   //   enabled: true
   // },
-
-  css: ['~/assets/css/main.css'],
 
   app: {
     head: {
@@ -51,6 +14,30 @@ export default defineNuxtConfig({
         { src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-placeholder', async: true, crossorigin: 'anonymous' }
       ]
     }
+  },
+
+  css: ['~/assets/css/main.css'],
+
+  vue: {
+    compilerOptions: {
+      isCustomElement: tag => tag === 'giscus-widget'
+    }
+  },
+
+  site: {
+    url: 'https://rahuldhole.com',
+    name: 'Rahul Dhole',
+    description: 'Full-Stack Generalist & Systems Engineer based in Paris specializing in Ruby on Rails, Vue.js, and Cloud DevOps.'
+  },
+
+  build: {
+    transpile: ['motion-v']
+  },
+
+  routeRules: redirects,
+
+  experimental: {
+    emitRouteChunkError: 'automatic'
   },
 
   compatibilityDate: '2024-07-11',
@@ -81,6 +68,24 @@ export default defineNuxtConfig({
     }
   },
 
+  icon: {
+    serverBundle: {
+      collections: ['lucide', 'simple-icons']
+    },
+    clientBundle: {
+      scan: true
+    }
+  },
+
+  robots: {
+    disallow: ['/login', '/signup', '/_studio'],
+    allow: '/'
+  },
+
+  sitemap: {
+    exclude: ['/login', '/signup', '/_studio']
+  },
+
   studio: {
     // Studio admin login route
     route: '/_studio', // default
@@ -91,10 +96,10 @@ export default defineNuxtConfig({
       owner: 'rahuldhole', // your GitHub/GitLab owner (required)
       repo: 'rahuldhole', // your repository name (required)
       branch: 'main', // branch to commit to (default: 'main')
-      rootDir: '', // subdirectory for monorepos (default: '')
+      rootDir: '' // subdirectory for monorepos (default: '')
       // private: true, // request access to private repos (default: true)
     }
-  },
+  }
   // disabled for faster dev cold start
   // typescript: {
   //   typeCheck: true,
